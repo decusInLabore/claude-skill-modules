@@ -1,0 +1,34 @@
+# sc-dge-marker-glmgampoi - parameter template (section "dge_marker").
+# Values = analyses/03_DGE_Marker_Analysis/R/00_config.R and R/01_dge_glmgampoi.R of Project 484D SC22096HuOE
+# (revision 2026-11-20). R/00_config.R and R/01_dge_glmgampoi.R are what runs; this YAML documents them.
+# Change values only with the analyst's agreement.
+dge_marker:
+  design_confirmed: single-cell glm with donor covariate (primary) + pseudobulk sensitivity   # ask-first: confirm before any new run (SKILL.md step 0)
+  input_object: workdir/SC22096HuOE_02_Main_Analysis/obj_06_annotated.rds   # loadMain("obj_06_annotated")
+  cluster_order_file: html_local/report_tables/02_Main_Analysis/cta_decoupler_colors.csv   # column "annotation" = contrasts, in order
+  celltype_col: clusterName           # each clusterName vs all other cells ("pert" vs "rest")
+  sample_col: sampleName              # donor covariate smp (OES20, OES22)
+  counts_assay: RNA
+  counts_layer: counts                # raw UMI counts
+  data_layer: data                    # log-normalised; used only for avgExpr / MA "A" values
+  min_cells_per_gene: 10              # dgeMinCells: gene detected (count > 0) in >= 10 cells of all cells
+  design: "~ grp + smp"               # glm_gp(..., col_data = data.frame(grp, smp))
+  size_factors: normed_sum
+  contrast: grppert                   # test_de(fit, contrast = grppert); positive logFC = higher in the cluster
+  pseudobulk_sensitivity: true        # test_de(fit, contrast = grppert, pseudobulk_by = paste(grp, smp))
+  padj: 0.05                          # dgePadj
+  log2fc: 0.5                         # dgeLog2FC: significant = padj < 0.05 & |log2FC| > 0.5 (fixed value, not 2SD)
+  drop_lfc_abs_ge: 100                # rows with non-finite or |logFC| >= 100 removed
+  padj_zero_replacement: min_nonzero  # padj == 0 set to the smallest non-zero padj before -log10
+  fgsea:
+    rank: "sign(logFC) * -log10(padj)" # ties broken with rnorm(n, 0, 1e-6) after set.seed(randomSeed)
+    min_size: 5
+    max_size: 500
+    eps: 0
+    gene_sets:
+      reference_categories: data/gene.category.list.RR.2021.08.25.plus.SC0226.Julia.2026.10.01.txt   # all 30 categories, prefix REF_
+      hallmark: msigdbr Homo sapiens collection "H" (fallback category = "H"; continue without if unavailable)   # 50 sets
+  random_seed: 42
+  obio_tables: [dfDGEMA, dfDGEMAlong, dfDGEMAfgsea]   # added to Obio@dataTableList
+  wide_column_pattern: "contrast_<i>_{logFC|padj|lg10p}_DGE_<cluster>_vs_other_clusters"   # truncated to 63 characters
+  plots: {volcano: true, ma: true, violin_top_markers: 6, label_top_per_direction: 10, heatmap_top_markers: 10}

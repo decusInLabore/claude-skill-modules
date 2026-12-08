@@ -1,0 +1,45 @@
+{
+  "analysis_scope": {
+    "calculate_DGE": true,
+    "calculate_LRT": true,
+    "de_engine": "DESeq2",
+    "model": "~ condition",
+    "covariates": [],
+    "external_dge_results": "none",
+    "external_lrt_results": "none",
+    "external_pca": "none"
+  },
+  "thresholds": {
+    "padj": 0.05,
+    "log2fc_for_tables": "none",
+    "log2fc_for_highlighting": 1
+  },
+  "exploratory": {
+    "n_top_variable_genes": 1000,
+    "genes_of_interest": [
+      "Prlr"
+    ]
+  },
+  "timecourse": {
+    "design_column": "none",
+    "units": "none"
+  },
+  "display": {
+    "project_name": "PRLR_KO",
+    "count_table_headline": "TPM-values for all Samples",
+    "count_table_sidelabel": "TPM",
+    "heatmap_headline": "Heatmap: Row-averaged Expr"
+  },
+  "biologic": {
+    "viewer_requested": true,
+    "primDataDB": "miguelaliaga_data",
+    "lab_categories_table": "miguelaliaga_lab_categories",
+    "db_port": 6008
+  },
+  "reporting": {
+    "tissue": "ileum (one gut piece per mouse, from the small intestine)",
+    "collection_details": "inducible knockout model that selectively deletes the PRLR from the mouse gut epithelium; tamoxifen administered just prior to pregnancy; four gut pieces (duodenum, jejunum, ileum, colon) collected per mouse, snap frozen in liquid nitrogen and stored at -80 C; the ileum piece of each mouse was sequenced in this experiment",
+    "manuscript_title": "ASK",
+    "manuscript_abstract": "ASK"
+  }
+}

@@ -1,0 +1,6 @@
+comparisonID	comparison	model	betaPrior	normalizeAllSamplesTogether	shrinkage	numerator	reference	n_numerator	n_reference	genes_tested	significant	up	down
+comp_1	PrlrKO_vs_Ctrl_Virgin	~ condition	TRUE	FALSE	betaPrior	PrlrKO	Ctrl_Virgin	4	3	18982	32	19	13
+comp_2	PrlrKO_vs_Ctrl_Lact	~ condition	TRUE	FALSE	betaPrior	PrlrKO	Ctrl_Lact	8	6	22962	3	3	0
+comp_3	Ctrl_Lact_vs_Ctrl_Virgin	~ condition	TRUE	FALSE	betaPrior	Ctrl_Lact	Ctrl_Virgin	6	3	16941	98	50	48
+comp_4	PrlrKO_Lact_vs_PrlrKO_Virgin	~ condition	TRUE	FALSE	betaPrior	PrlrKO_Lact	PrlrKO_Virgin	8	4	16253	196	133	63
+comp_5	PrlrKO_vs_Ctrl	~ f_Treatment + condition	FALSE	FALSE	normal	PrlrKO	Ctrl	12	9	24377	0	0	0

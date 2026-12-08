@@ -1,0 +1,55 @@
+---
+title: "RN26289 - read coverage of Prlr and selected genes"
+subtitle: "Bulk RNA-seq of the lactating and virgin mouse ileum - Miguel-Aliaga lab, Risha Amarsi"
+date: today
+---
+
+```{r setup-overview, results="hide", message=FALSE, warning=FALSE}
+source("_common.R")
+source("report_helpers.R")
+rn_init(chapter = "Coverage_Plots.qmd", html_out = HTML_DIR)
+```
+
+## What this module adds
+
+The main analysis counts reads per gene. A gene-level count cannot show *which part* of a gene lost its reads,
+and the *Prlr* allele used here removes only part of the gene. This module therefore looks at the reads
+base by base along each gene, in the style of a genome browser, and uses them to
+
+1. check the *Prlr* knockout directly in the sequencing data and estimate its level in every mouse,
+2. show a negative control gene (*Gapdh*), and
+3. give a first look at alternative splicing in eight genes with documented epithelial or calcium-transport
+   isoforms.
+
+```{r overview-allele, results="asis"}
+## optional knockout section: only when coverage_settings.yaml has a `knockout:` block
+ko <- cov_cfg$knockout
+if (!is.null(ko)) {
+cat("## The *Prlr* allele\n\n")
+n_ctrl <- sum(grepl(paste0("^", ko$control_label), dfDesign$sample.group)); n_ko <- nrow(dfDesign) - n_ctrl
+cat(sprintf(paste0(
+  "The mice carry the conditional *Prlr*<sup>lox/lox</sup>-eGFP allele ",
+  "([Brown et al. 2016, *J Neurosci* 36:9173-9185](https://doi.org/10.1523/JNEUROSCI.1471-16.2016){target=\"_blank\"}). ",
+  "Cre-mediated inversion between lox66 and lox71 sites places an eGFP reporter upstream of exon 5. ",
+  "In recombined (Cre-positive) cells, exons 1-4 of *Prlr* are therefore still transcribed but splice into eGFP, ",
+  "and exons 5-10 drop out of the mRNA. Cre-negative mice are wild type for *Prlr*: normal splicing across ",
+  "exons 1-10 and no eGFP.\n\n",
+  "In this report **Control** (n = %d) are the Cre-negative and **Prlr KO** (n = %d) the Cre-positive mice. ",
+  "Exon numbers refer to the Ensembl transcript Prlr-202 (%s; GRCm39, Ensembl 105), whose exons 1-10 match ",
+  "this description.\n\n",
+  "The expected signature in the reads is: unchanged coverage of exons 1-4, lower coverage of exons 5-10, fewer reads ",
+  "splicing exon 4 into exon 5, and eGFP reads only in Cre-positive mice. Because the RNA comes from whole ileum, ",
+  "*Prlr* transcripts from cells that do not express Cre dilute the signal."),
+  n_ctrl, n_ko, ko$reference_transcript))
+}
+```
+
+## Chapters
+
+- [Prlr read coverage](01_prlr_coverage.htm): coverage tracks of *Prlr* per group and per mouse, with exons
+  5-10 marked, and coverage per exon.
+- [Prlr knockout level](02_prlr_knockout.htm): knockout fraction per mouse from exon coverage, splice junctions
+  and eGFP reads, with *Gapdh* as negative control, and a genotype check of every mouse against its label.
+- [Coverage of all genes](03_gene_coverage_survey.htm): coverage figures of all ten genes (*Prlr*, *Gapdh* and
+  eight genes with documented alternative splicing) in drop-down menus - exon view, whole locus and per mouse -
+  for visual inspection of alternative splicing.

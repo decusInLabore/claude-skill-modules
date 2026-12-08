@@ -1,0 +1,62 @@
+# sc-main-analysis-sct-harmony - parameter template (section "main_analysis").
+# Values = analyses/02_Main_Analysis/R/00_config.R of Project 484D SC22096HuOE (revision 2026-11-20).
+# R/00_config.R is the file the pipeline reads; this YAML documents it. Change values only with the analyst's approval
+# and in R/00_config.R (and the design file once the YAML design exists).
+main_analysis:
+  project_id: SC22096HuOE             # projectID / repoName
+  module_name: 02_Main_Analysis
+  # ---- inputs -------------------------------------------------------------------------------------------------
+  input_seurat: data/SC22096.Seurat.Robj          # original 6-sample object (Seurat v4.0.3 'OsC'), raw RNA counts + metadata
+  keep_samples: [OES20, OES22]
+  original_suffix: {OES20: "_4", OES22: "_5"}     # barcode suffix of the two samples in the original object
+  cellranger_base_hs: /nemo/stp/babs/working/boeings/projects/bonfantip/roberta.ragazzini/484_scRNAseq_Characterisation_EpCAM_CD90_thymic_epithelial_cells_SC22096/FASTQ_files
+  cellranger_runs_hs: {OES20: RAG4782A6, OES22: RAG4782A7}            # human-only GRCh38 (counts analysed)
+  mmhs_dir: /nemo/stp/babs/working/boeings/projects/bonfantip/roberta.ragazzini/484A_scRNAseq_Characterisation_EpCAM_CD90_thymic_epithelial_cells_SC22096_hash/FASTQ_files
+  mmhs_runs: {OES20: RAG4782A6mmhs, OES22: RAG4782A7mmhs}             # <mmhs_dir>/<run>/outs/raw_feature_bc_matrix
+  mmhs_reference: /camp/svc/reference/Genomics/10x/10x_transcriptomes/refdata-gex-GRCh38-and-mm10-2020-A
+  species_rule_script: /nemo/stp/babs/working/boeings/projects/bonfantip/roberta.ragazzini/484_scRNAseq_Characterisation_EpCAM_CD90_thymic_epithelial_cells_SC22096/workdir/scRNAseq/extras/customScritp_inferCellSpecies.r
+  species_file: workdir/SC22096HuOE_02_Main_Analysis/species_assignment.csv   # written by 01a, read by 01b
+  mixed_mouse_fraction: [0.2, 0.8]    # mouse UMI fraction flagged as possible human-mouse doublet (flag only)
+  legacy_qc_file: scripts/SC22096HuOE/analyses/01_OES_subset_QC_integration/qc_thresholds_approved.csv
+  initial_umap_reference: workdir/SC22096HuOE_01_OES_subset_QC_integration/obj_05_integrated.rds   # UMAP check of step 03 (optional)
+  design_file: scripts/SC22096HuOE/design/sc.design.file.csv
+  gene_category_file: data/gene.category.list.RR.2021.08.25.plus.SC0226.Julia.2026.10.01.txt
+  gene_category_md5: e9cea37677011d27f4cc46661bd1d180   # 30 categories since 2026-11-20; file mode 0444
+  sample_colors: {OES20: "#B79F00", OES22: "#00BA38"}  # sampleColorsFixed, from SC22096.Seurat.Robj
+  # ---- QC -----------------------------------------------------------------------------------------------------
+  min_cells_per_gene: 3               # minCellsPerGene (genes detected in >= 3 cells of the subset)
+  qc_min_features: 501                # qcMinFeatures; approved nFeature > 500
+  qc_nmads: 3                         # documentation only: legacy percent_mt cut-offs were median + 3 MAD per sample
+  qc_max_percent_mt: {OES20: 11.8961, OES22: 13.1341}   # read from legacy_qc_file, NOT recomputed
+  remove_mouse_by: meta_inferred_species                 # species call of the original object
+  # ---- normalisation / integration ----------------------------------------------------------------------------
+  n_var_features: 2000                # nVarFeatures: log-normalised RNA HVGs (DoubletFinder, per-sample clusterings, variation chapter, Obio)
+  n_sct_features: 3000                # nSCTFeatures: SCTransform v2 default variable features (SCT PCA)
+  normalisation_method: "SCTransform v2 (per sample)"
+  n_pcs_compute: 50                   # nPCsCompute
+  n_pcs: 30                           # nPCs
+  integration_method: Harmony         # fixed (analyst / scientist decision 2026-11-20)
+  integration_reductions: {unintegrated: pca, Harmony: harmony, CCA: integrated.cca, RPCA: integrated.rpca}
+  harmony_group_by: sampleName
+  vars_to_regress: []                 # varsToRegress = character(0): no cell-cycle regression (decision 2026-10-02, kept 2026-11-20)
+  cc_alt_regress:                     # ccAltRegress, chapter QC-02 only
+    none: null
+    full: [S_Score, G2M_Score]
+    proliferating: CC_Difference
+  # ---- clustering / annotation --------------------------------------------------------------------------------
+  leiden_res: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 2.0]   # seq(0.1, 1.5, 0.1), 2.0 -> testRes_x_y
+  leiden_algorithm: 4                 # FindClusters(algorithm = 4)
+  cluster_name_res: 0.5               # clusterNameRes -> clusterName_leiden (C0 = largest)
+  df_pN: 0.25                         # DoubletFinder dfPN
+  df_pcs: [1, 10]                     # dfPCs = 1:10
+  cta_categories: [Holoclone, Basal_cells, Epibasal_cells, Epi_to_Supra, Suprabasal_cells, Transitional_cells]
+  cta_colors: {Holoclone: "#F8766D", Basal_cells: "#A3A500", Epibasal_cells: "#00BF7D", Epi_to_Supra: "#00B0F6",
+               Suprabasal_cells: "#E76BF3", Transitional_cells: "#E58606", Misc: "#B3B3B3"}
+  cta_min_z: 0.5                      # ctaMinZ: per-cell call -> Misc if best z < 0.5
+  cta_max_p: 0.05                     # ctaMaxP: per-cell call -> Misc if ulm p >= 0.05
+  cta_cluster_min_z: 0.25             # ctaClusterMinZ: cluster label -> Misc if max mean z < 0.25
+  # ---- display / reproducibility ------------------------------------------------------------------------------
+  dotsize: 0.5
+  legend_dot_size: 5
+  raster_dpi: 300
+  random_seed: 42                     # randomSeed: every stochastic step (set.seed, FindClusters random.seed, RunUMAP/RunTSNE seed.use)

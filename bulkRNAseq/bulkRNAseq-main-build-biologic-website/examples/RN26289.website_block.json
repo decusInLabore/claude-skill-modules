@@ -1,0 +1,57 @@
+{
+  "biologic": {
+    "website": {
+      "site_url": "https://biologic.crick.ac.uk",
+      "experiment_code": "RN26289",
+      "operational_project_id": 108,
+      "operational_project_name": "Reproductive remodelling of the murine mesentery",
+      "sibling_experiment": "another experiment of the same project (operational.experiments.id 390); nothing of it is read or changed",
+      "experiment_name": "Prlr Knockout versus Control Analysis",
+      "main_question": "What is the transcriptional effect of deleting the prolactin receptor from the gut epithelium in virgin and lactating mice?",
+      "short_description": "Bulk RNA-seq of mouse ileum, inducible epithelial Prlr knockout vs control, virgin and lactating (21 libraries).",
+      "lab": "Miguel-Aliaga Lab",
+      "lead_scientist": "Risha Amarsi",
+      "public_access": false,
+      "users": [
+        {
+          "email": "irene.miguelaliaga@crick.ac.uk",
+          "name": "Irene Miguelaliaga",
+          "permission": "WRITE"
+        },
+        {
+          "email": "risha.amarsi@crick.ac.uk",
+          "name": "Risha Amarsi",
+          "permission": "WRITE"
+        }
+      ],
+      "create_missing_users": "SSO row: local_auth 0, no password, not superuser",
+      "web_folder": "/nemo/stp/babs/www/boeings/bioLOGIC_external/data/RN26289/html",
+      "web_url": "https://biologic.crick.ac.uk/mdata/RN26289/html/",
+      "tabs": [
+        "Main_Analysis.html",
+        "MultiQC.html",
+        "GitHub_Analysis_Repo.html"
+      ],
+      "not_tabs": {
+        "Main_Analysis_notebook.html": "published as Main_Analysis_notebook.htm",
+        "index.html": "redirect stub, not published"
+      },
+      "tables": {
+        "design": "RN26289_designTable",
+        "main": "RN26289_bulk_rna_seq_table",
+        "counts": "RN26289_count_table",
+        "pca": "RN26289_PCA",
+        "categories": "RN26289_cat_reference_db_table"
+      },
+      "count_table_source": "data/rsem.count.txt (RSEM expected counts, gene level)",
+      "r_access_user": "RN26289_da (password in workdir/project_access/project_access.txt, outside the repo)",
+      "reference_category_db": "reference_categories_db_new",
+      "project_categories": "top-1000 variable genes, padj < 0.05 per DGE comparison, padj < 0.05 per LRT; added to the lab categories table",
+      "github_tab": {
+        "file": "GitHub_Analysis_Repo.html",
+        "target": "reproducibility.git_repo_url",
+        "form": "meta-refresh redirect page; written by default whenever the settings record has a git_repo_url"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+# nf-core/rnaseq parameters - project RN26289 (skill bulkRNAseq-main-run-nf-core-rnaseq)
+# Re-run of the 2026-10-13 delivery, this time publishing BAM files and the RSEM TPM tables.
+# Reference and aligner are identical to that run, so the counts stay comparable.
+
+input:                "/nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/scripts/RN26289/design/RN26289.nfcore_samplesheet.csv"
+outdir:               "rnaseq-results"
+
+# reference: Ensembl Mus musculus GRCm39, annotation release 105 (same files as the 2026-10-13 run)
+fasta:                "/flask/reference/Genomics/babs_nfcore/genomes/mus_musculus/ensembl/GRCm39/genome/genome.fa"
+gtf:                  "/flask/reference/Genomics/babs_nfcore/genomes/mus_musculus/ensembl/GRCm39/annotation/release-105/gtf/Mus_musculus.GRCm39.105.gtf"
+# Prebuilt STAR+RSEM index (52 GB, built 2021-12 from this GTF, STAR genome format 2.7.4a).
+# Using it skips the ~1 h index build. If STAR rejects the genome version, comment this line out
+# and let the pipeline rebuild the index.
+rsem_index:           "/flask/reference/Genomics/babs_nfcore/genomes/mus_musculus/ensembl/GRCm39/index/rsem_star/release-105"
+
+aligner:              "star_rsem"
+save_align_intermeds: true      # publishes the BAM files - the reason for this re-run
+save_reference:       true
+skip_preseq:          false

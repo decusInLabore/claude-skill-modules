@@ -1,0 +1,282 @@
+{
+  "project": {
+    "lims_id": "RN26289",
+    "project_id": "RN26289",
+    "labname": "Miguel-Aliaga",
+    "scientist": "Risha Amarsi",
+    "analyst": "Stefan Boeing",
+    "organization": "The Francis Crick Institute",
+    "biologic_project_name": "Reproductive remodelling of the murine mesentery",
+    "biologic_project_id": 108,
+    "experiment_title": "Prlr Knockout versus Control Analysis",
+    "experiment_description": "The prolactin receptor (PRLR) is highly expressed in epithelial cells in the mouse gut. Although prolactin has important functions in numerous maternal tissues during pregnancy and lactation, its role in the maternal gut is poorly understood.\n\nWe have generated an inducible knockout model that selectively deletes the PRLR from the mouse gut epithelium. In our experiment, we administered tamoxifen to delete the PRLR just prior to pregnancy, and collected whole pieces of tissue from the small intestine during lactation.\n\nWe would like to run bulk RNA sequencing on these whole tissue pieces to identify the transcriptional effect of PRLR deletion from the mouse gut during reproduction.",
+    "experiment_type": "bulk_rna_seq",
+    "species": "mus_musculus",
+    "genome_build": "GRCm39",
+    "release": "release-105",
+    "paired_end": true,
+    "biologic_project_note": "operational.projects.id 108; experiment id 390 is another experiment of the same project"
+  },
+  "input_mode": {
+    "start_from": "count_matrix",
+    "reason": "the sequencing STP delivery of 2026-10-13 carried neither a TPM table nor BAM files, so nf-core/rnaseq was re-run inside the project; that run is the source of the counts",
+    "counts_source": "/nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq/rnaseq-results/star_rsem/rsem.merged.gene_counts.tsv",
+    "tpm_source": "/nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq/rnaseq-results/star_rsem/rsem.merged.gene_tpm.tsv",
+    "quantification_level": "gene",
+    "counts_out": "data/rsem.count.txt",
+    "tpm_out": "data/dfTPM.txt",
+    "rename_rule": "none needed: this run was launched with a samplesheet written in the biological sample.id names, so the count columns already carry them",
+    "order_rule": "columns re-ordered into the design-table row order"
+  },
+  "sequencing": {
+    "run_id": "20261008_LH00442_0303_A25CHFTLT4",
+    "primary_data": "/nemo/stp/sequencing/outputs/babs/data/miguel-aliagai/risha.amarsi/RN26289/primary_data/20261008_LH00442_0303_A25CHFTLT4",
+    "nfcore_results": "/nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq/rnaseq-results",
+    "pipeline": "nf-core/rnaseq v3.26.0-ge7ca462 (Nextflow 26.04.6, profile crick, run gloomy_goldberg)",
+    "aligner": "star_rsem",
+    "gtf": "/flask/reference/Genomics/babs_nfcore/genomes/mus_musculus/ensembl/GRCm39/annotation/release-105/gtf/Mus_musculus.GRCm39.105.gtf",
+    "bam_files": "available",
+    "bam_note": "84 BAM files in workdir/nfcore_rnaseq/rnaseq-results/star_rsem, four per sample with .bai indices",
+    "details": "see design/RN26289.input_data.yaml (skill bulkRNAseq-main-locate-input-data)",
+    "nfcore_results_previous": "/nemo/stp/sequencing/outputs/babs/data/miguel-aliagai/risha.amarsi/RN26289/processed_data/2026-10-13/rnaseq-results (counts only; record kept as design/RN26289.input_data.previous_run.yaml)"
+  },
+  "design": {
+    "sample_group_from": "sample.id_strip_replicate",
+    "dataseries_from": "f_Genotype"
+  },
+  "colors": {
+    "status": "PROVISIONAL - group-to-group mapping needs analyst confirmation",
+    "source": "fixed project palette (Control greens, Prlr KO reds; light = virgin, dark = lactating), written here as hex codes so the record stands alone",
+    "sample_group_color": {
+      "Ctrl_Virgin": "#98df8a",
+      "PrlrKO_Virgin": "#ff9896",
+      "Ctrl_Lact": "#2ca02c",
+      "PrlrKO_Lact": "#d62728"
+    },
+    "dataseries_color": {
+      "Control": "#2ca02c",
+      "PrlrKO": "#d62728"
+    }
+  },
+  "database": {
+    "primDataDB": "miguelaliaga_data",
+    "experiment_type": "bulk_rna_seq",
+    "calculate_DGE": true,
+    "calculate_LRT": true,
+    "lab_categories_table": "miguelaliaga_lab_categories",
+    "settings_note": "the full set of viewer and analysis settings lives in design/RN26289.analysis.settings.json (skill bulkRNAseq-main-define-analysis-settings)"
+  },
+  "model_overrides": {
+    "comp_5": {
+      "model": "~ f_Treatment + condition",
+      "betaPrior": "FALSE",
+      "reason": "comp_5 pools virgin and lactating animals, which are unequally distributed between the genotypes; reproductive state is therefore fitted as a nuisance term. betaPrior must be FALSE because the prior is not used with a multi-factor design - the fold change of this comparison is shrunken with lfcShrink instead."
+    }
+  },
+  "design_files": {
+    "base_sheet": "/nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/data/metadata/base.data.txt",
+    "design_table": "/nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/scripts/RN26289/design/design.table.txt",
+    "model_table": "/nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/scripts/RN26289/design/model.table.txt"
+  },
+  "samples": {
+    "n": 21,
+    "order": [
+      "Ctrl_Virgin_13",
+      "Ctrl_Virgin_6",
+      "Ctrl_Virgin_7",
+      "PrlrKO_Virgin_14",
+      "PrlrKO_Virgin_15",
+      "PrlrKO_Virgin_8",
+      "PrlrKO_Virgin_9",
+      "Ctrl_Lact_1",
+      "Ctrl_Lact_10",
+      "Ctrl_Lact_11",
+      "Ctrl_Lact_16",
+      "Ctrl_Lact_17",
+      "Ctrl_Lact_2",
+      "PrlrKO_Lact_12",
+      "PrlrKO_Lact_18",
+      "PrlrKO_Lact_19",
+      "PrlrKO_Lact_20",
+      "PrlrKO_Lact_21",
+      "PrlrKO_Lact_3",
+      "PrlrKO_Lact_4",
+      "PrlrKO_Lact_5"
+    ],
+    "lims_to_sample_id": {
+      "AMA9707A13": "Ctrl_Virgin_13",
+      "AMA9707A6": "Ctrl_Virgin_6",
+      "AMA9707A7": "Ctrl_Virgin_7",
+      "AMA9707A14": "PrlrKO_Virgin_14",
+      "AMA9707A15": "PrlrKO_Virgin_15",
+      "AMA9707A8": "PrlrKO_Virgin_8",
+      "AMA9707A9": "PrlrKO_Virgin_9",
+      "AMA9707A1": "Ctrl_Lact_1",
+      "AMA9707A10": "Ctrl_Lact_10",
+      "AMA9707A11": "Ctrl_Lact_11",
+      "AMA9707A16": "Ctrl_Lact_16",
+      "AMA9707A17": "Ctrl_Lact_17",
+      "AMA9707A2": "Ctrl_Lact_2",
+      "AMA9707A12": "PrlrKO_Lact_12",
+      "AMA9707A18": "PrlrKO_Lact_18",
+      "AMA9707A19": "PrlrKO_Lact_19",
+      "AMA9707A20": "PrlrKO_Lact_20",
+      "AMA9707A21": "PrlrKO_Lact_21",
+      "AMA9707A3": "PrlrKO_Lact_3",
+      "AMA9707A4": "PrlrKO_Lact_4",
+      "AMA9707A5": "PrlrKO_Lact_5"
+    },
+    "sample_groups": {
+      "Ctrl_Virgin": 3,
+      "PrlrKO_Virgin": 4,
+      "Ctrl_Lact": 6,
+      "PrlrKO_Lact": 8
+    },
+    "order_note": "row order of the base sheet = display order in the data viewer; never re-sort"
+  },
+  "factors": {
+    "f_Genotype": {
+      "Control": 9,
+      "Prlr KO": 12
+    },
+    "f_Treatment": {
+      "Virgin": 7,
+      "Lactating": 14
+    }
+  },
+  "lrt_models": {
+    "LRT_Genotype": {
+      "Control": 9,
+      "Prlr KO": 12
+    },
+    "LRT_Treatment": {
+      "Virgin": 7,
+      "Lactating": 14
+    }
+  },
+  "comparisons": [
+    {
+      "comparisonID": "comp_1",
+      "comparison": "PrlrKO_vs_Ctrl_Virgin",
+      "numerator_tag": "1_PrlrKO",
+      "reference_tag": "2_Ctrl_Virgin",
+      "n_numerator": 4,
+      "n_reference": 3,
+      "samples_numerator": [
+        "PrlrKO_Virgin_14",
+        "PrlrKO_Virgin_15",
+        "PrlrKO_Virgin_8",
+        "PrlrKO_Virgin_9"
+      ],
+      "samples_reference": [
+        "Ctrl_Virgin_13",
+        "Ctrl_Virgin_6",
+        "Ctrl_Virgin_7"
+      ]
+    },
+    {
+      "comparisonID": "comp_2",
+      "comparison": "PrlrKO_vs_Ctrl_Lact",
+      "numerator_tag": "1_PrlrKO",
+      "reference_tag": "2_Ctrl_Lact",
+      "n_numerator": 8,
+      "n_reference": 6,
+      "samples_numerator": [
+        "PrlrKO_Lact_12",
+        "PrlrKO_Lact_18",
+        "PrlrKO_Lact_19",
+        "PrlrKO_Lact_20",
+        "PrlrKO_Lact_21",
+        "PrlrKO_Lact_3",
+        "PrlrKO_Lact_4",
+        "PrlrKO_Lact_5"
+      ],
+      "samples_reference": [
+        "Ctrl_Lact_1",
+        "Ctrl_Lact_10",
+        "Ctrl_Lact_11",
+        "Ctrl_Lact_16",
+        "Ctrl_Lact_17",
+        "Ctrl_Lact_2"
+      ]
+    },
+    {
+      "comparisonID": "comp_3",
+      "comparison": "Ctrl_Lact_vs_Ctrl_Virgin",
+      "numerator_tag": "1_Ctrl_Lact",
+      "reference_tag": "2_Ctrl_Virgin",
+      "n_numerator": 6,
+      "n_reference": 3,
+      "samples_numerator": [
+        "Ctrl_Lact_1",
+        "Ctrl_Lact_10",
+        "Ctrl_Lact_11",
+        "Ctrl_Lact_16",
+        "Ctrl_Lact_17",
+        "Ctrl_Lact_2"
+      ],
+      "samples_reference": [
+        "Ctrl_Virgin_13",
+        "Ctrl_Virgin_6",
+        "Ctrl_Virgin_7"
+      ]
+    },
+    {
+      "comparisonID": "comp_4",
+      "comparison": "PrlrKO_Lact_vs_PrlrKO_Virgin",
+      "numerator_tag": "1_PrlrKO_Lact",
+      "reference_tag": "2_PrlrKO_Virgin",
+      "n_numerator": 8,
+      "n_reference": 4,
+      "samples_numerator": [
+        "PrlrKO_Lact_12",
+        "PrlrKO_Lact_18",
+        "PrlrKO_Lact_19",
+        "PrlrKO_Lact_20",
+        "PrlrKO_Lact_21",
+        "PrlrKO_Lact_3",
+        "PrlrKO_Lact_4",
+        "PrlrKO_Lact_5"
+      ],
+      "samples_reference": [
+        "PrlrKO_Virgin_14",
+        "PrlrKO_Virgin_15",
+        "PrlrKO_Virgin_8",
+        "PrlrKO_Virgin_9"
+      ]
+    },
+    {
+      "comparisonID": "comp_5",
+      "comparison": "PrlrKO_vs_Ctrl",
+      "numerator_tag": "1_PrlrKO",
+      "reference_tag": "2_Ctrl",
+      "n_numerator": 12,
+      "n_reference": 9,
+      "samples_numerator": [
+        "PrlrKO_Virgin_14",
+        "PrlrKO_Virgin_15",
+        "PrlrKO_Virgin_8",
+        "PrlrKO_Virgin_9",
+        "PrlrKO_Lact_12",
+        "PrlrKO_Lact_18",
+        "PrlrKO_Lact_19",
+        "PrlrKO_Lact_20",
+        "PrlrKO_Lact_21",
+        "PrlrKO_Lact_3",
+        "PrlrKO_Lact_4",
+        "PrlrKO_Lact_5"
+      ],
+      "samples_reference": [
+        "Ctrl_Virgin_13",
+        "Ctrl_Virgin_6",
+        "Ctrl_Virgin_7",
+        "Ctrl_Lact_1",
+        "Ctrl_Lact_10",
+        "Ctrl_Lact_11",
+        "Ctrl_Lact_16",
+        "Ctrl_Lact_17",
+        "Ctrl_Lact_2"
+      ]
+    }
+  ]
+}

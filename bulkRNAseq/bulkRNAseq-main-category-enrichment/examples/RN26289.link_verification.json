@@ -1,0 +1,24 @@
+{
+  "checked": "2026-12-02",
+  "url_shapes_verified_against": "an already uploaded project in the same lab database",
+  "verified_working": {
+    "category_view": "/<project>/category-view/<cat_id>  -> HTTP 200",
+    "pca": "/<project>/pca?x_axis=PC1&y_axis=PC2  -> HTTP 200",
+    "scatterplot": "/<project>/scatterplot?x_axis=<column>&y_axis=<column>  -> HTTP 200",
+    "gene_view": "/<project>/gene-view?gene=<symbol>  -> HTTP 200"
+  },
+  "rejected": {
+    "gene_view_path_form": "/<project>/gene-view/<symbol>  -> HTTP 404, not used"
+  },
+  "RN26289_links": {
+    "status": "well formed but not resolvable yet",
+    "reason": "the project has not been uploaded to bioLOGIC; miguelaliaga_data holds no RN26289_* tables yet",
+    "evidence": "https://biologic.crick.ac.uk/RN26289/gene-view?gene=Prlr returns 404, category-view returns 500",
+    "resolves_when": "the project tables are uploaded under the RN26289_ prefix"
+  },
+  "category_ids": {
+    "n_in_index": 9527,
+    "all_fgsea_rows_resolve_in_index": true,
+    "all_url_safe": true
+  }
+}

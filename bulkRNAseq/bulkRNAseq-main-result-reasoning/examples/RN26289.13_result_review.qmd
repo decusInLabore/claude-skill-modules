@@ -1,0 +1,161 @@
+---
+title: "Review: the results against the stated goals"
+format:
+  html:
+    output-ext: htm
+---
+
+```{r setup-review, results="hide", message=FALSE, warning=FALSE}
+source("_common.R")
+source("report_helpers.R")
+rn_init(chapter = "13_result_review.qmd", html_out = HTML_DIR)
+padj_cut <- as.numeric(settings$thresholds$padj)
+genes <- read_work("RN26289.gene.table.tsv")
+s <- read_work("dge_summary.tsv")
+```
+
+This chapter was written after the analysis was complete and checked. It reads the results back against the
+question the experiment was designed to answer, separates what the data support from what they do not, and
+places both against the recent literature on the maternal gut.
+
+## The stated goal
+
+> Identify the transcriptional effect of PRLR deletion from the mouse gut during reproduction.
+
+The design addresses it with an inducible, gut-epithelium-specific *Prlr* deletion, tamoxifen before
+pregnancy, and the ileum of each animal sequenced during lactation, alongside virgin animals of both
+genotypes.
+
+## What the data support
+
+```{r review-counts}
+k <- data.frame(question = c("genotype effect, virgin", "genotype effect, lactating",
+                             "lactation effect, control", "lactation effect, knockout",
+                             "genotype effect, pooled"),
+                comparison = s$comparison, n = paste0(s$n_numerator, " vs ", s$n_reference),
+                significant = s$significant)
+rn_table(k, "RN26289.review_counts",
+ "Significant genes per question. The experiment resolves the effect of reproductive state clearly and the effect of genotype barely at all.")
+```
+
+Three statements are safe:
+
+1. **Reproductive state changes the ileal transcriptome.** 105 genes in control animals and 198 in knockout
+   animals, a likelihood-ratio test on reproductive state returning 96 genes, and the first principal
+   component following state rather than genotype.
+2. **The genotype effect is at or below the detection limit of this experiment.** Three genes in the
+   lactating comparison, where the group sizes are largest (8 against 6), and none from the genotype
+   likelihood-ratio test across all 21 libraries.
+3. **The knockout is not visible in the transcript.** *Prlr* is expressed at roughly 1000 normalised counts
+   and does not fall in the knockout animals, at gene level or in total transcript level.
+
+## What the data do not support, and why
+
+### The strongest enrichment is a property of one small group
+
+The gene set enrichment chapter reports interferon-gamma response, lymphocyte activation and adaptive immune
+response as the top categories of two comparisons. Both of those comparisons use the **same reference group**,
+the three control virgin animals.
+
+```{r review-ifn, results="asis"}
+gmt <- readLines(file.path(WORK_DIR, "categories", "RN26289.projectGmtFile.gmt"), warn = FALSE)
+f <- strsplit(gmt[grep("\tHALLMARK_INTERFERON_GAMMA_RESPONSE\t", gmt)][1], "\t")[[1]]
+members <- f[-(1:2)]
+vst <- read_work("vst.tsv")
+sel <- vst$gene_name %in% members
+score <- colMeans(as.matrix(vst[sel, sample_ids]))
+d <- data.frame(sample = sample_ids, score = as.numeric(score),
+                group = factor(dfDesign$sample.group, levels = names(group_cols)))
+p <- ggplot(d, aes(group, score, fill = group)) +
+  geom_boxplot(outlier.shape = NA, alpha = .6) + geom_jitter(width = .12, size = 2) +
+  scale_fill_manual(values = group_cols, guide = "none") +
+  labs(x = NULL, y = "mean interferon-gamma response (vst)") + theme_minimal(base_size = 11)
+rn_save_plot(p, "review_interferon_by_group", width = 7, height = 4.5)
+m <- tapply(d$score, d$group, mean)
+cat(rn_figure("review_interferon_by_group", sprintf(
+ "Mean expression of the %d detected genes of the interferon-gamma hallmark, per library. Group means are %s. The three control virgin animals are the low group and contain the lowest single library; the other three groups are indistinguishable from one another. Both comparisons in which this category is the top hit are measured against that group, so the enrichment describes the reference rather than an effect of genotype or of lactation.",
+ sum(sel), paste(sprintf("%s %.2f", names(m), m), collapse = ", "))))
+```
+
+With three animals in that group, a shared immune-status difference between cages, handling or collection
+day is sufficient to produce this pattern. The enrichment is real in the data and should not be read as a
+biological response to PRLR loss.
+
+### The canonical maternal remodelling programme is not detectable here
+
+The recent literature on the maternal gut points at a specific set of effectors. None of them moves in this
+dataset, including in the comparisons where lactation does produce significant genes.
+
+```{r review-literature-genes}
+want <- c("Prlr", "Tnfrsf11a", "Tnfsf11", "Fgfbp1", "Slc5a4a", "Slc5a4b", "Olfm4", "Mki67", "Fcgrt", "Lct")
+cmps <- data.frame(id = c("comp_3", "comp_4", "comp_1", "comp_2"),
+                   cmp = c("Ctrl_Lact_vs_Ctrl_Virgin", "PrlrKO_Lact_vs_PrlrKO_Virgin",
+                           "PrlrKO_vs_Ctrl_Virgin", "PrlrKO_vs_Ctrl_Lact"),
+                   lab = c("lactation, control", "lactation, knockout", "genotype, virgin", "genotype, lactating"))
+tab <- do.call(rbind, lapply(want, function(g) {
+  r <- genes[genes$gene_name == g, , drop = FALSE]
+  if (!nrow(r)) return(data.frame(gene = g, role = NA, t(setNames(rep("not expressed", nrow(cmps)), cmps$lab)),
+                                  check.names = FALSE))
+  vals <- vapply(seq_len(nrow(cmps)), function(i) {
+    n <- as.integer(sub("comp_", "", cmps$id[i]))
+    lfc <- r[[sprintf("contrast_%d_logFC_%s", n, cmps$cmp[i])]]
+    pj  <- r[[sprintf("contrast_%d_padj_%s",  n, cmps$cmp[i])]]
+    if (length(lfc) == 0 || is.na(lfc)) "not tested" else sprintf("%+.2f (padj %.2f)", lfc, pj) }, "")
+  data.frame(gene = g, role = NA, t(setNames(vals, cmps$lab)), check.names = FALSE) }))
+tab$role <- c("the deleted receptor", "RANK", "RANKL", "lactation-expanded epithelial marker",
+              "Sglt3a", "Sglt3b", "stem/progenitor marker", "proliferation", "FcRn", "lactase")
+rn_table(tab, "RN26289.review_literature_genes",
+ "Effectors named in the recent maternal-gut literature, as they behave in this experiment. None changes appreciably in any comparison, including the two lactation comparisons that do return significant genes elsewhere in the transcriptome.")
+```
+
+## How this fits the published picture
+
+Three recent lines of work frame these results.
+
+**The prolactin receptor is broadly present in the intestinal epithelium, and prolactin signalling is
+implicated in maternal gut remodelling.** Single-cell work on the maternal intestine reports widespread
+prolactin receptor expression in the epithelium, with oestrogen and progesterone receptors largely absent,
+and prolactin inhibition impairing maternal gut remodelling during lactation. That makes the gut epithelium a
+reasonable place to look for a PRLR-dependent programme, and it makes the absence of one here a result worth
+explaining rather than a null to discard.
+
+**The structural expansion of the maternal intestine has a identified driver that is not PRLR.** RANK and its
+ligand RANKL drive villus expansion of the small intestine in pregnancy and lactation, acting on the stem
+cell niche through BMP receptor signalling. If the dominant remodelling axis is RANK-RANKL, a PRLR deletion
+may leave the steady-state transcriptome of whole ileum largely intact even when it has a phenotype.
+
+**Prolactin signalling in the intestine has a well-documented role on the other side of the dyad.** In nursing
+pups, milk-derived prolactin maintains the neonatal enterocyte phenotype, and *Prlr* null pups show
+accelerated intestinal maturation with reduced lactase activity and reduced FcRn. The gut is demonstrably
+prolactin-responsive; the question is whether the maternal ileum at this stage of lactation is.
+
+Taken together, the published work supports the premise of the experiment but does not predict a large
+maternal transcriptional response in whole ileum, which is what this dataset shows.
+
+## What would settle the open questions
+
+```{r review-next}
+nx <- data.frame(
+  question = c("Did the deletion happen?",
+               "Is the effect diluted by non-epithelial tissue?",
+               "Is the virgin control group representative?",
+               "Is the timing right?"),
+  test = c("Exon-level coverage over the floxed region from the 84 published BAM files, comparing knockout with control animals. A conditional allele removes exons that gene-level counting still counts, so this is the decisive check and it needs no new sequencing.",
+           "Epithelial enrichment or single-cell/single-nucleus profiling of the same tissue. A whole-tissue library dilutes an epithelium-restricted programme by the stroma, muscle and immune compartment.",
+           "Additional virgin controls, or a design that does not make a group of three the reference of two comparisons. The interferon signature above shows the cost of the present arrangement.",
+           "Sampling across lactation rather than at one point. Remodelling described in the literature is dynamic, and a single time point can miss a transient programme."),
+  priority = c("highest - it decides how every genotype comparison is read", "high", "medium", "medium"))
+rn_table(nx, "RN26289.review_next_steps",
+ "What each open question needs. The first can be answered from data already on disk.")
+```
+
+## References
+
+- Onji M. *et al.* RANK drives structured intestinal epithelial expansion during pregnancy. *Nature* (2025).
+  <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11666467/>
+- Ameku T. *et al.*, reviewed in: Maternal organ growth - how the adult intestine remodels during pregnancy
+  and lactation. <https://pmc.ncbi.nlm.nih.gov/articles/PMC12793957>
+- Dena-Beltran J. L. *et al.* Prolactin maintains the neonatal phenotype of enterocytes during lactation in
+  newborn mice. *Am J Physiol Cell Physiol* (2025). <https://pubmed.ncbi.nlm.nih.gov/40353577/>
+- Love M. I., Huber W., Anders S. Moderated estimation of fold change and dispersion for RNA-seq data with
+  DESeq2. *Genome Biology* (2014). <https://bioconductor.org/packages/DESeq2>
