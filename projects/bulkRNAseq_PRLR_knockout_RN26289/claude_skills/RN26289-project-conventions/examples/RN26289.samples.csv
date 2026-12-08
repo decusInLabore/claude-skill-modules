@@ -1,0 +1,22 @@
+sampleName,sampleID,originalSampleName,f_Genotype,f_Treatment,LRT_Genotype,LRT_Treatment,comp_1,comp_2,comp_3,comp_4,comp_5
+Ctrl_Virgin_13,AMA9707A13,PE2_13,Control,Virgin,Control,Virgin,2_Ctrl_Virgin,,2_Ctrl_Virgin,,2_Ctrl
+Ctrl_Virgin_6,AMA9707A6,PE2_6,Control,Virgin,Control,Virgin,2_Ctrl_Virgin,,2_Ctrl_Virgin,,2_Ctrl
+Ctrl_Virgin_7,AMA9707A7,PE2_7,Control,Virgin,Control,Virgin,2_Ctrl_Virgin,,2_Ctrl_Virgin,,2_Ctrl
+PrlrKO_Virgin_14,AMA9707A14,PE2_14,Prlr KO,Virgin,Prlr KO,Virgin,1_PrlrKO,,,2_PrlrKO_Virgin,1_PrlrKO
+PrlrKO_Virgin_15,AMA9707A15,PE2_15,Prlr KO,Virgin,Prlr KO,Virgin,1_PrlrKO,,,2_PrlrKO_Virgin,1_PrlrKO
+PrlrKO_Virgin_8,AMA9707A8,PE2_8,Prlr KO,Virgin,Prlr KO,Virgin,1_PrlrKO,,,2_PrlrKO_Virgin,1_PrlrKO
+PrlrKO_Virgin_9,AMA9707A9,PE2_9,Prlr KO,Virgin,Prlr KO,Virgin,1_PrlrKO,,,2_PrlrKO_Virgin,1_PrlrKO
+Ctrl_Lact_1,AMA9707A1,PE2_1,Control,Lactating,Control,Lactating,,2_Ctrl_Lact,1_Ctrl_Lact,,2_Ctrl
+Ctrl_Lact_10,AMA9707A10,PE2_10,Control,Lactating,Control,Lactating,,2_Ctrl_Lact,1_Ctrl_Lact,,2_Ctrl
+Ctrl_Lact_11,AMA9707A11,PE2_11,Control,Lactating,Control,Lactating,,2_Ctrl_Lact,1_Ctrl_Lact,,2_Ctrl
+Ctrl_Lact_16,AMA9707A16,PE2_16,Control,Lactating,Control,Lactating,,2_Ctrl_Lact,1_Ctrl_Lact,,2_Ctrl
+Ctrl_Lact_17,AMA9707A17,PE2_17,Control,Lactating,Control,Lactating,,2_Ctrl_Lact,1_Ctrl_Lact,,2_Ctrl
+Ctrl_Lact_2,AMA9707A2,PE2_2,Control,Lactating,Control,Lactating,,2_Ctrl_Lact,1_Ctrl_Lact,,2_Ctrl
+PrlrKO_Lact_12,AMA9707A12,PE2_12,Prlr KO,Lactating,Prlr KO,Lactating,,1_PrlrKO,,1_PrlrKO_Lact,1_PrlrKO
+PrlrKO_Lact_18,AMA9707A18,PE2_18,Prlr KO,Lactating,Prlr KO,Lactating,,1_PrlrKO,,1_PrlrKO_Lact,1_PrlrKO
+PrlrKO_Lact_19,AMA9707A19,PE2_19,Prlr KO,Lactating,Prlr KO,Lactating,,1_PrlrKO,,1_PrlrKO_Lact,1_PrlrKO
+PrlrKO_Lact_20,AMA9707A20,PE2_20,Prlr KO,Lactating,Prlr KO,Lactating,,1_PrlrKO,,1_PrlrKO_Lact,1_PrlrKO
+PrlrKO_Lact_21,AMA9707A21,PE2_21,Prlr KO,Lactating,Prlr KO,Lactating,,1_PrlrKO,,1_PrlrKO_Lact,1_PrlrKO
+PrlrKO_Lact_3,AMA9707A3,PE2_3,Prlr KO,Lactating,Prlr KO,Lactating,,1_PrlrKO,,1_PrlrKO_Lact,1_PrlrKO
+PrlrKO_Lact_4,AMA9707A4,PE2_4,Prlr KO,Lactating,Prlr KO,Lactating,,1_PrlrKO,,1_PrlrKO_Lact,1_PrlrKO
+PrlrKO_Lact_5,AMA9707A5,PE2_5,Prlr KO,Lactating,Prlr KO,Lactating,,1_PrlrKO,,1_PrlrKO_Lact,1_PrlrKO

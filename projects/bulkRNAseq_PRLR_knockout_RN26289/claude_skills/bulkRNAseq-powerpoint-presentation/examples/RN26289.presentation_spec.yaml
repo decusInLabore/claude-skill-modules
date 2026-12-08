@@ -1,0 +1,366 @@
+# RN26289 result-summary presentation - spec for build_presentation.py (skill bulkRNAseq-powerpoint-presentation)
+# Storyline: Minto pyramid, approved ghost deck 2026-12-02. Only results already in html_local/ are used.
+# Paths are relative to project_dir. Slide size 13.33 x 7.5 in; content area y 1.7-6.85 in (footer at 6.99 in).
+project_dir: /nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289
+template: presentations/template/Crick_PowerPoint_Template.potx
+metadata_json: scripts/RN26289/design/RN26289.metadata.json
+output: presentations/RN26289.result.summary.pptx
+work_dir: workdir/03_presentation/figures_downsized
+dpi: 150
+footer: "RN26289 · Prlr knockout vs control · bulk RNA-seq result summary"
+
+# Every number quoted on a slide that is not printed by a table element is asserted here against its source table.
+checks:
+  - {id: sig_comp1, file: html_local/01_main_analysis/report_tables/RN26289.dge_summary.xlsx, query: "comparison == 'PrlrKO_vs_Ctrl_Virgin'", column: significant, expect: 32}
+  - {id: sig_comp2, file: html_local/01_main_analysis/report_tables/RN26289.dge_summary.xlsx, query: "comparison == 'PrlrKO_vs_Ctrl_Lact'", column: significant, expect: 3}
+  - {id: sig_comp3, file: html_local/01_main_analysis/report_tables/RN26289.dge_summary.xlsx, query: "comparison == 'Ctrl_Lact_vs_Ctrl_Virgin'", column: significant, expect: 98}
+  - {id: sig_comp4, file: html_local/01_main_analysis/report_tables/RN26289.dge_summary.xlsx, query: "comparison == 'PrlrKO_Lact_vs_PrlrKO_Virgin'", column: significant, expect: 196}
+  - {id: sig_comp5, file: html_local/01_main_analysis/report_tables/RN26289.dge_summary.xlsx, query: "comparison == 'PrlrKO_vs_Ctrl'", column: significant, expect: 0}
+  - {id: lrt_state, file: html_local/01_main_analysis/report_tables/RN26289.lrt_summary.xlsx, query: "model == 'LRT_Treatment'", column: significant, expect: 96}
+  - {id: lrt_geno, file: html_local/01_main_analysis/report_tables/RN26289.lrt_summary.xlsx, query: "model == 'LRT_Genotype'", column: significant, expect: 0}
+  - {id: ko_exon_lact, file: html_local/02_coverage_plots/report_tables/prlr_knockout_summary.xlsx, query: "group == 'PrlrKO_Lact'", column: ko_fraction_exon_mean, expect: 0.55}
+  - {id: ko_junc_lact, file: html_local/02_coverage_plots/report_tables/prlr_knockout_summary.xlsx, query: "group == 'PrlrKO_Lact'", column: ko_fraction_junction_mean, expect: 0.64}
+  - {id: ko_exon_vir, file: html_local/02_coverage_plots/report_tables/prlr_knockout_summary.xlsx, query: "group == 'PrlrKO_Virgin'", column: ko_fraction_exon_mean, expect: 0.19}
+  - {id: ko_junc_vir, file: html_local/02_coverage_plots/report_tables/prlr_knockout_summary.xlsx, query: "group == 'PrlrKO_Virgin'", column: ko_fraction_junction_mean, expect: -0.02}
+  - {id: ko_data_vir, file: html_local/02_coverage_plots/report_tables/prlr_knockout_summary_both.xlsx, query: "genotype_basis == 'data-based' and group == 'Virgin Cre-positive'", column: ko_fraction_exon_mean, expect: 0.65}
+  - {id: ko_data_lact, file: html_local/02_coverage_plots/report_tables/prlr_knockout_summary_both.xlsx, query: "genotype_basis == 'data-based' and group == 'Lactating Cre-positive'", column: ko_fraction_exon_mean, expect: 0.60}
+  - {id: n_discordant, file: html_local/02_coverage_plots/report_tables/prlr_knockout_per_mouse.xlsx, query: "genotype_check == 'contradicts label'", column: mouse, agg: count, expect: 3}
+  - {id: ratio_lact_min, file: html_local/02_coverage_plots/report_tables/prlr_exon_coverage.xlsx, query: "removed_by_recombination == 'yes'", column: "ratio PrlrKO_Lact / Ctrl_Lact", agg: min, expect: 0.31}
+  - {id: ratio_lact_max, file: html_local/02_coverage_plots/report_tables/prlr_exon_coverage.xlsx, query: "removed_by_recombination == 'yes'", column: "ratio PrlrKO_Lact / Ctrl_Lact", agg: max, expect: 0.52}
+  - {id: prlr_lact_lfc, file: html_local/01_main_analysis/report_tables/RN26289.knockout_control.xlsx, query: "comparison == 'PrlrKO_vs_Ctrl_Lact'", column: log2FC, expect: -0.52}
+  - {id: prlr_lact_padj, file: html_local/01_main_analysis/report_tables/RN26289.knockout_control.xlsx, query: "comparison == 'PrlrKO_vs_Ctrl_Lact'", column: padj, expect: 0.155}
+  - {id: pc1_var, file: workdir/01_main_analysis/pca_variance.tsv, query: "PC == 'PC1'", column: percent_variance, expect: 34.8, tol: 0.05}
+  - {id: pc2_var, file: workdir/01_main_analysis/pca_variance.tsv, query: "PC == 'PC2'", column: percent_variance, expect: 17.2, tol: 0.05}
+  - {id: pc1_geno_p, file: workdir/01_main_analysis/pca_variance_attribution.tsv, query: "mode == 'independent' and PC == 'PC1' and factor == 'f_Genotype'", column: p, expect: 0.22, tol: 0.005}
+  - {id: pc1_state_p, file: workdir/01_main_analysis/pca_variance_attribution.tsv, query: "mode == 'independent' and PC == 'PC1' and factor == 'f_Treatment'", column: p, expect: 0.19, tol: 0.005}
+  - {id: pc2_geno_p, file: workdir/01_main_analysis/pca_variance_attribution.tsv, query: "mode == 'independent' and PC == 'PC2' and factor == 'f_Genotype'", column: p, expect: 0.70, tol: 0.006}
+  - {id: pc2_state_p, file: workdir/01_main_analysis/pca_variance_attribution.tsv, query: "mode == 'independent' and PC == 'PC2' and factor == 'f_Treatment'", column: p, expect: 0.83, tol: 0.005}
+  - {id: hmgcr_up, file: workdir/01_main_analysis/dge/RN26289.comp_4.dge.tsv, query: "gene_name == 'Hmgcr'", column: log2FoldChange, expect: 0.39, tol: 0.005}
+  - {id: dhcr24_up, file: workdir/01_main_analysis/dge/RN26289.comp_4.dge.tsv, query: "gene_name == 'Dhcr24'", column: log2FoldChange, expect: 0.64, tol: 0.005}
+  - {id: sterol_padj, file: html_local/01_main_analysis/report_tables/RN26289.hypergeometric_comp_4.xlsx, query: "category.str.contains('CHOLESTEROL_BIOSYNTHESIS')", column: padj, agg: min, expect: 0.0159, tol: 0.0001}
+  - {id: ifng_comp1_nes, file: html_local/01_main_analysis/report_tables/RN26289.gsea_comp_1.xlsx, query: "category.str.contains('HALLMARK_INTERFERON_GAMMA_RESPONSE')", column: NES, agg: max, expect: 3.39, tol: 0.005}
+  - {id: ifng_comp3_nes, file: html_local/01_main_analysis/report_tables/RN26289.gsea_comp_3.xlsx, query: "category.str.contains('HALLMARK_INTERFERON_GAMMA_RESPONSE')", column: NES, agg: max, expect: 3.24, tol: 0.005}
+
+slides:
+  # 1 ------------------------------------------------------------------------------------------------- cover
+  - kind: cover
+    layout: Title Slide
+    title: "{experiment_title}"
+    title_size: 44
+    subtitle_size: 16
+    subtitle:
+      - "Project {project_id} · bulk RNA-seq result summary · {organization}"
+      - "Lab: {labname} · Scientist: {scientist} · Computational Biology: {analyst}"
+    notes: "Cover fields read from design/RN26289.metadata.json (experiment_title, project_id, labname, scientist, analyst)."
+
+  # 2 ------------------------------------------------------------------------------------------------- overview (answer first)
+  - layout: Bullet Point
+    title: "Overview: lactation reshapes the maternal ileum; the Prlr deletion is real but transcriptionally quiet"
+    elements:
+      - type: text
+        box: [0.55, 1.75, 7.6, 5.0]
+        size: 15
+        bullet: true
+        items:
+          - "**Reproductive state is the main biological signal.** 98 genes (control) and 196 genes (Prlr KO) change with lactation; the likelihood-ratio test on state finds 96."
+          - "**The genotype effect is at or below the detection limit.** 32 genes in virgin (4 vs 3), 3 in lactating (8 vs 6) and 0 in pooled mice; the genotype likelihood-ratio test finds none."
+          - "**The deletion is visible at exon level, not at gene level.** In lactating Prlr KO mice ~55 % (exon coverage) / 64 % (splice junctions) of Prlr transcripts lack exons 5-9; total Prlr is unchanged."
+          - "**Three mice contradict their genotype label** and must be checked before the genotype contrasts are final."
+      - type: text
+        box: [8.6, 1.75, 4.2, 5.0]
+        size: 15
+        items:
+          - {text: "**Contents**", space_after: 10}
+          - "1  Objectives and approach"
+          - "2  Did the knockout work?"
+          - "3  What changes the ileal transcriptome?"
+          - "4  Summary and next steps"
+
+  # 3 ------------------------------------------------------------------------------------------------- objectives (SCQA)
+  - layout: Bullet Point
+    title: "Objective: identify the transcriptional effect of epithelial PRLR deletion in the maternal gut"
+    elements:
+      - type: text
+        box: [0.55, 1.75, 5.9, 5.0]
+        size: 15
+        items:
+          - {text: "**Situation**", space_after: 2}
+          - {text: "The prolactin receptor (PRLR) is highly expressed in epithelial cells of the mouse gut. Prolactin has important functions in many maternal tissues during pregnancy and lactation.", space_after: 12}
+          - {text: "**Complication**", space_after: 2}
+          - {text: "Its role in the maternal gut is poorly understood.", space_after: 12}
+          - {text: "**Question**", space_after: 2}
+          - "What is the transcriptional effect of deleting PRLR from the gut epithelium during reproduction?"
+      - type: text
+        box: [6.9, 1.75, 5.9, 5.0]
+        size: 15
+        items:
+          - {text: "**Approach**", space_after: 2}
+          - {text: "Inducible, gut-epithelium-specific Prlr knockout; tamoxifen just before pregnancy; whole small-intestine (ileum) tissue collected during lactation, with virgin mice of both genotypes as reference. Bulk RNA-seq of 21 mice.", space_after: 12}
+          - {text: "**Analysis objectives**", space_after: 2}
+          - {text: "1  Verify the deletion in the sequencing reads.", space_after: 2}
+          - {text: "2  Quantify the genotype and lactation effects.", space_after: 2}
+          - "3  Interpret the changed genes functionally."
+
+  # 4 ------------------------------------------------------------------------------------------------- workflow schematic
+  - layout: Bullet Point
+    title: "Analysis workflow: 21 libraries from alignment to differential expression, enrichment and a read-level knockout check"
+    elements:
+      - type: text
+        box: [0.55, 1.75, 6.3, 5.0]
+        size: 13
+        bullet: true
+        items:
+          - "**Alignment and quantification**: nf-core/rnaseq v3.26.0, STAR-RSEM, Mus musculus GRCm39, Ensembl release 105; 21 paired-end, reverse-stranded libraries (101 bp)."
+          - "**Differential expression**: DESeq2, model ~ condition; Wald tests for five contrasts (comp_1-comp_5) and likelihood-ratio tests for genotype and reproductive state; padj < 0.05."
+          - "**Exploration**: variance-stabilised counts, PCA with per-component regression on the design factors, heatmaps."
+          - "**Functional interpretation**: hypergeometric test on the significant genes and fGSEA on the ranked lists (MSigDB collections)."
+          - "**Read coverage**: Prlr exon and splice-junction coverage from the BAM files, eGFP reads among unmapped reads, knockout fraction per mouse."
+          - "**Reporting**: Quarto report books and the interactive bioLOGIC viewer."
+      - type: figure
+        file: workdir/03_presentation/process_map/_process_map/process_map.png
+        svg: workdir/03_presentation/process_map/_process_map/process_map.svg
+        box: [7.1, 1.6, 5.7, 5.3]
+
+  # 5 ------------------------------------------------------------------------------------------------- design
+  - layout: Bullet Point
+    title: "Design: genotype × reproductive state in 21 mice, with unbalanced groups"
+    elements:
+      - type: table
+        file: html_local/01_main_analysis/report_tables/RN26289.comparisons.xlsx
+        columns: [column, question, numerator, n_numerator, reference, n_reference]
+        rename: {column: contrast, numerator: numerator, n_numerator: "n", reference: reference, n_reference: "n "}
+        box: [0.55, 1.85, 12.2, 3.0]
+        col_widths: [1.1, 5.2, 1.7, 0.6, 1.7, 0.6]
+        font_size: 13
+        row_height: 0.42
+        name: "Table contrasts"
+      - type: text
+        box: [0.55, 4.6, 12.2, 2.0]
+        size: 14
+        bullet: true
+        items:
+          - "Group sizes: Control/Virgin 3, Control/Lactating 6, Prlr KO/Virgin 4, Prlr KO/Lactating 8. A positive log2 fold change means higher in the numerator group."
+          - "comp_1 and comp_2 are the primary genotype comparisons. comp_5 pools both reproductive states, which are unequally distributed between the genotypes, so it is reported as secondary."
+
+  # 6 ------------------------------------------------------------------------------------------------- KO exon coverage
+  - layout: Bullet Point
+    title: "Did the knockout work? In lactating Prlr KO mice, coverage of the deleted exons 5-10 falls to 31-52 % of control"
+    elements:
+      - type: figure
+        file: html_local/02_coverage_plots/report_figures/prlr_coverage_exons.png
+        box: [0.55, 1.65, 7.9, 5.25]
+        caption: "Prlr exon coverage per group (mean fragments per base / DESeq2 size factor; exon numbers of Prlr-202). Groups as labelled: Ctrl_Virgin n = 3, PrlrKO_Virgin n = 4, Ctrl_Lact n = 6, PrlrKO_Lact n = 8. Source: coverage report, Prlr read coverage."
+        caption_height: 0.6
+      - type: text
+        box: [8.7, 1.75, 4.1, 5.0]
+        size: 14
+        bullet: true
+        items:
+          - "The recombined allele still makes mRNA: it loses exons 5-10 and gains eGFP."
+          - "Lactating: KO / control coverage ratio 0.31-0.52 over the deleted exons, 0.81-1.24 over the retained exons 1-4."
+          - "Virgin (as labelled): ratio 0.70-1.02 - two of the seven virgin mice look like the opposite genotype (next slide)."
+
+  # 7 ------------------------------------------------------------------------------------------------- KO fraction per mouse
+  - layout: Bullet Point
+    title: "About 60 % of Prlr transcripts lack exons 5-9 in Cre-positive mice; three mice contradict their genotype label"
+    elements:
+      - type: figure
+        file: html_local/02_coverage_plots/report_figures/prlr_knockout_fraction.png
+        box: [0.55, 1.65, 8.3, 4.6]
+        caption: "Knockout fraction per mouse: 1 - (ratio of the mouse / mean ratio of the Cre-negative controls of the same state), from exon coverage (exons 5-9 vs 2-4) and splice junctions (exon 4-5 vs 3-4); right: eGFP reads among unmapped reads / size factor. Open triangles: label contradicted by the data."
+        caption_height: 0.75
+      - type: text
+        box: [9.05, 1.75, 3.75, 5.0]
+        size: 13
+        bullet: true
+        items:
+          - "As labelled: PrlrKO_Lact 55 % (exon) / 64 % (junction); PrlrKO_Virgin 19 % / -2 %."
+          - "Data-based genotypes: Cre-positive virgin 65 %, lactating 60 % (exon coverage)."
+          - "**Ctrl_Virgin_7** and **Ctrl_Lact_17** look Cre-positive; **PrlrKO_Virgin_9** looks Cre-negative (all three readouts agree)."
+          - "Whole-tissue estimate: a lower bound for recombination in the epithelium."
+
+  # 8 ------------------------------------------------------------------------------------------------- gene level masks it
+  - layout: Bullet Point
+    title: "Gene-level counts do not show the deletion: total Prlr is unchanged in every comparison"
+    elements:
+      - type: figure
+        file: html_local/01_main_analysis/report_figures/prlr_expression.png
+        box: [0.55, 1.65, 6.4, 4.9]
+        caption: "Prlr normalised counts per mouse and group (DESeq2). Groups as labelled: Ctrl_Virgin n = 3, PrlrKO_Virgin n = 4, Ctrl_Lact n = 6, PrlrKO_Lact n = 8."
+      - type: table
+        file: html_local/01_main_analysis/report_tables/RN26289.knockout_control.xlsx
+        box: [7.25, 1.8, 5.5, 2.4]
+        col_widths: [3.2, 1.1, 1.1]
+        font_size: 12
+        digits: 3
+        name: "Table Prlr per comparison"
+        caption: "Prlr in every comparison (DESeq2 Wald test, shrunken log2FC)."
+      - type: text
+        box: [7.25, 4.75, 5.5, 2.0]
+        size: 13
+        bullet: true
+        items:
+          - "Gene-level counting sums all Prlr exons, including exons 1-4 that the recombined allele still expresses."
+          - "Exon-level coverage (slides 6-7) is therefore the readout of the knockout."
+
+  # 9 ------------------------------------------------------------------------------------------------- PCA
+  - layout: Bullet Point
+    title: "What changes the transcriptome? Neither genotype nor reproductive state explains PC1 (34.8 %) or PC2 (17.2 %)"
+    elements:
+      - type: figure
+        file: html_local/01_main_analysis/report_figures/pca_pc1_pc2.png
+        box: [0.55, 1.65, 6.6, 5.25]
+        caption: "PCA of variance-stabilised counts, PC1 vs PC2; points are the 21 mice coloured by group."
+      - type: text
+        box: [7.5, 1.75, 5.3, 5.0]
+        size: 14
+        bullet: true
+        items:
+          - "Regression of each component on the design factors: PC1 p = 0.22 (genotype), p = 0.19 (state); PC2 p = 0.70 and p = 0.83."
+          - "The largest sources of variance in whole ileum are not the design factors. Effects of genotype or state are therefore small relative to the variation between animals."
+
+  # 10 ------------------------------------------------------------------------------------------------ DE counts
+  - layout: Bullet Point
+    title: "Lactation changes 98-196 genes; genotype changes 0-32"
+    elements:
+      - type: figure
+        file: html_local/01_main_analysis/report_figures/dge_counts.png
+        box: [0.55, 1.65, 5.9, 4.0]
+        caption: "Significant genes per comparison (DESeq2 Wald test, padj < 0.05), split into up and down."
+      - type: table
+        file: html_local/01_main_analysis/report_tables/RN26289.dge_summary.xlsx
+        columns: [comparison, n numerator, n reference, significant, up, down]
+        rename: {"n numerator": "num", "n reference": "ref", significant: "sig."}
+        box: [6.65, 1.8, 6.15, 2.6]
+        col_widths: [2.9, 0.6, 0.6, 0.6, 0.6, 0.75]
+        font_size: 11
+        name: "Table DE summary"
+      - type: text
+        box: [6.65, 4.6, 6.15, 2.2]
+        size: 13
+        bullet: true
+        items:
+          - "Likelihood-ratio tests: reproductive state 96 genes, genotype 0 genes."
+          - "The KO responds to lactation at least as strongly as the control (196 vs 98 genes), with twice as many animals in the lactating group (8 vs 6)."
+
+  # 11 ------------------------------------------------------------------------------------------------ lactation in KO
+  - layout: Bullet Point
+    title: "With lactation, Prlr KO ileum raises sterol and cholesterol biosynthesis genes (Hmgcr, Cyp51, Dhcr24, Insig1)"
+    elements:
+      - type: figure
+        file: html_local/01_main_analysis/report_figures/ma_comp_4.png
+        box: [0.55, 1.65, 6.0, 4.85]
+        caption: "MA plot, comp_4 PrlrKO_Lact vs PrlrKO_Virgin (DESeq2 Wald test; n = 8 vs 4); significant genes (padj < 0.05) highlighted."
+      - type: figure
+        file: html_local/01_main_analysis/report_figures/volcano_comp_4.png
+        box: [6.8, 1.65, 6.0, 4.85]
+        caption: "Volcano plot of the same comparison. Hypergeometric test on the significant genes: cholesterol biosynthesis (Reactome) padj = 0.016."
+
+  # 12 ------------------------------------------------------------------------------------------------ genotype effect
+  - layout: Bullet Point
+    title: "The genotype effect is small: 32 genes in virgin mice (4 vs 3) and 3 in lactating mice (8 vs 6)"
+    elements:
+      - type: figure
+        file: html_local/01_main_analysis/report_figures/ma_comp_1.png
+        box: [0.55, 1.65, 6.0, 4.6]
+        caption: "MA plot, comp_1 Prlr KO vs control, virgin (DESeq2 Wald test; n = 4 vs 3)."
+      - type: figure
+        file: html_local/01_main_analysis/report_figures/ma_comp_2.png
+        box: [6.8, 1.65, 6.0, 4.6]
+        caption: "MA plot, comp_2 Prlr KO vs control, lactating (n = 8 vs 6); significant: Angptl4, Tfcp2l1, Rhou (all up)."
+      - type: text
+        box: [0.55, 6.3, 12.2, 0.55]
+        size: 12
+        items:
+          - "Pooled over reproductive state (comp_5, 12 vs 9) no gene reaches padj < 0.05. All genotype results use the labels as given (three mice contradict them)."
+
+  # 13 ------------------------------------------------------------------------------------------------ interferon caveat
+  - layout: Bullet Point
+    title: "The strongest enrichment, interferon-γ response, marks the three control virgin mice, not genotype or lactation"
+    elements:
+      - type: figure
+        file: html_local/01_main_analysis/report_figures/review_interferon_by_group.png
+        box: [0.55, 1.65, 6.9, 5.0]
+        caption: "Mean expression of the 200 detected genes of the HALLMARK_INTERFERON_GAMMA_RESPONSE set per mouse. Group means: Ctrl_Virgin 8.60, PrlrKO_Virgin 9.04, Ctrl_Lact 8.97, PrlrKO_Lact 8.88."
+      - type: text
+        box: [7.75, 1.75, 5.05, 5.0]
+        size: 14
+        bullet: true
+        items:
+          - "Interferon-γ response is the top fGSEA category of comp_1 (NES 3.39) and comp_3 (NES 3.24)."
+          - "Both comparisons share the same reference group: the three control virgin mice, which are the low group."
+          - "With three animals, a shared difference in immune status (cage, handling, collection day) is enough to produce this; it should not be read as a response to PRLR loss or to lactation."
+
+  # 14 ------------------------------------------------------------------------------------------------ literature effectors
+  - layout: Bullet Point
+    title: "Maternal-gut effectors named in the literature do not change in any comparison"
+    elements:
+      - type: table
+        file: html_local/01_main_analysis/report_tables/RN26289.review_literature_genes.xlsx
+        box: [0.55, 1.75, 12.2, 4.0]
+        col_widths: [1.2, 3.2, 1.9, 1.9, 1.9, 1.9]
+        font_size: 11
+        row_height: 0.36
+        name: "Table literature genes"
+        caption: "log2 fold change (padj) per comparison, DESeq2 Wald test. RANK-RANKL drives villus expansion in pregnancy and lactation (Onji et al., Nature 2025); prolactin maintains the neonatal enterocyte phenotype in pups (Dena-Beltran et al., 2025)."
+
+  # 15 ------------------------------------------------------------------------------------------------ summary
+  - layout: Bullet Point
+    title: "Summary: three statements the data support"
+    elements:
+      - type: text
+        box: [0.55, 1.75, 12.2, 5.0]
+        size: 16
+        items:
+          - {text: "**1  Reproductive state changes the maternal ileal transcriptome.**", space_after: 2}
+          - {text: "98 genes in control and 196 in Prlr KO mice; 96 genes by the likelihood-ratio test on state; sterol biosynthesis rises in the KO.", space_after: 14}
+          - {text: "**2  The genotype effect is at or below the detection limit of this experiment.**", space_after: 2}
+          - {text: "3 genes in the best-powered comparison (lactating, 8 vs 6), none by the genotype likelihood-ratio test, none pooled; the interferon signal belongs to the control virgin group.", space_after: 14}
+          - {text: "**3  The deletion happened, but whole-tissue gene counts hide it.**", space_after: 2}
+          - "About 60 % of Prlr transcripts lack exons 5-9 in Cre-positive mice, a lower bound for the epithelium; gene-level Prlr is unchanged. Three genotype labels contradict the reads."
+
+  # 16 ------------------------------------------------------------------------------------------------ next steps
+  - layout: Bullet Point
+    title: "Next steps: resolve the three genotype labels first, then re-run the genotype contrasts"
+    elements:
+      - type: table
+        box: [0.55, 1.75, 12.2, 4.2]
+        col_widths: [3.4, 6.6, 2.2]
+        font_size: 12
+        row_height: 0.6
+        name: "Table next steps"
+        data:
+          - [question, what would settle it, priority]
+          - ["Are the genotype labels right?", "Check genotyping and sample records for Ctrl_Virgin_7, PrlrKO_Virgin_9 and Ctrl_Lact_17 (exon, junction and eGFP readouts all contradict the label).", "highest"]
+          - ["Does a genotype effect appear with corrected labels?", "Re-run comp_1, comp_2, comp_5 and the genotype likelihood-ratio test with the confirmed genotypes.", "high"]
+          - ["Is the effect diluted by non-epithelial tissue?", "Epithelial enrichment, or single-cell / single-nucleus profiling of the maternal ileum.", "high"]
+          - ["Is the virgin control group representative?", "Additional virgin controls (currently n = 3).", "medium"]
+          - ["Is the timing right?", "Sampling across lactation rather than at a single time point.", "medium"]
+        caption: "The exon-level deletion check proposed in the main report has been done (coverage report, slides 6-7)."
+
+  # 17 ------------------------------------------------------------------------------------------------ resources
+  - layout: Bullet Point
+    title: "Resources: full reports, interactive data and code"
+    elements:
+      - type: text
+        box: [0.55, 1.75, 12.2, 5.0]
+        size: 15
+        bullet: true
+        items:
+          - "**bioLOGIC experiment page** (Report, Slideshow, gene views): https://biologic.crick.ac.uk/RN26289/report"
+          - "**Main analysis report** (QC, PCA, heatmaps, differential expression, enrichment, methods): Main_Analysis tab on bioLOGIC"
+          - "**Coverage report** (Prlr read coverage, knockout level per mouse, splicing survey): Coverage_Plots tab on bioLOGIC"
+          - "**MultiQC report** of the nf-core/rnaseq run: MultiQC tab on bioLOGIC"
+          - "**Code and analysis records**: https://github.com/FrancisCrickInstitute/RN26289"
+          - "**Data access in R**: the read-only account and copy-paste block in the Data access chapter of the main report"
+
+  # 18 ------------------------------------------------------------------------------------------------ thank you
+  - kind: closing
+    layout: Thank You
+    title: "Thank you"
+    text:   # wording as edited by the analyst in PowerPoint, 2026-12-02
+      - {text: "Questions and feedback:", space_after: 0}
+      - {text: "Stefan Boeing, PhD", space_after: 0}
+      - {text: "Computational Biology, Bioinformatics and Biostatistics STP,", space_after: 0}
+      - {text: "The Francis Crick Institute", space_after: 0}
+    text_box: [2.83, 2.3, 8.0, 1.43]

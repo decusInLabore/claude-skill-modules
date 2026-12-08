@@ -1,0 +1,82 @@
+# RN26289 input data record (skill bulkRNAseq-main-locate-input-data)
+# Paths confirmed by the analyst; everything else read from the folders above.
+# A value written as ASK could not be read and must be confirmed.
+
+project_id: RN26289
+quantification_level: gene
+primary_data:
+  run_folder: /nemo/stp/sequencing/outputs/babs/data/miguel-aliagai/risha.amarsi/RN26289/primary_data/20261008_LH00442_0303_A25CHFTLT4
+  run_id: 20261008_LH00442_0303_A25CHFTLT4
+  fastq: /nemo/stp/sequencing/inputs/instruments/fastq/20261008_LH00442_0303_A25CHFTLT4/fastq/RN26289
+  fastqc: /nemo/stp/sequencing/inputs/instruments/fastq/20261008_LH00442_0303_A25CHFTLT4/fastqc/RN26289
+  fastq_screen: /nemo/stp/sequencing/inputs/instruments/fastq/20261008_LH00442_0303_A25CHFTLT4/fastq_screen/RN26289
+  multiqc: /nemo/stp/sequencing/inputs/instruments/fastq/20261008_LH00442_0303_A25CHFTLT4/multiqc/RN26289
+  n_fastq_files: 42
+nfcore_rnaseq:
+  available: true
+  results_dir: /nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq/rnaseq-results
+  params_file: /nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq/rnaseq-results/pipeline_info/params_2026-11-30_20-35-00.json
+  n_launch_attempts: 4
+  launch_attempts_note: "4 params files in pipeline_info: the run was resumed; values above come from the latest"
+  pipeline: nf-core/rnaseq
+  pipeline_version: v3.26.0-ge7ca462
+  metadata_sources:
+    - "/nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq/pipeline_report_2026-11-30_20-34-42.html"
+    - "/nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq/.nextflow.log"
+  run_name: gloomy_goldberg
+  command: "nextflow run nf-core/rnaseq -r 3.26.0 -profile crick -params-file /nemo/stp/babs/working/boeings/Projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/scripts/RN26289/design/RN26289.nfcore_params.yaml -work-dir /nemo/stp/babs/working/boeings/Projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq/work -with-trace pipeline_trace_2026-11-30_20-34-42.txt -with-report pipeline_report_2026-11-30_20-34-42.html -with-timeline pipeline_timeline_2026-11-30_20-34-42.html -resume"
+  profile: crick
+  revision: 3.26.0
+  started_at: "30-Nov-2026 20:34:55"
+  completed_at: "30-Nov-2026 23:15:13"
+  duration: "2h 40m 18s"
+  launch_dir: /nemo/stp/babs/working/boeings/Projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq
+  work_dir: /nemo/stp/babs/working/boeings/Projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq/work
+  container_engine: singularity
+  user: boeings
+  aligner: star_rsem
+  pseudo_aligner: none
+  save_align_intermeds: true
+  versions:
+    nextflow: 26.04.6
+    star: 2.7.11b
+    rsem: 1.3.1
+    salmon: 1.10.3
+    samtools: 1.23.1
+    trimgalore: 2.1.0
+    fastqc: 0.12.1
+    multiqc: 1.33
+  reference:
+    fasta: /flask/reference/Genomics/babs_nfcore/genomes/mus_musculus/ensembl/GRCm39/genome/genome.fa
+    gtf: /flask/reference/Genomics/babs_nfcore/genomes/mus_musculus/ensembl/GRCm39/annotation/release-105/gtf/Mus_musculus.GRCm39.105.gtf
+    species: mus_musculus
+    genome_build: GRCm39
+    annotation_source: ensembl
+    annotation_release: 105
+    prebuilt_index: /flask/reference/Genomics/babs_nfcore/genomes/mus_musculus/ensembl/GRCm39/index/rsem_star/release-105
+  samplesheet: /nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/scripts/RN26289/design/RN26289.nfcore_samplesheet.csv
+  samplesheet_copy: /nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/scripts/RN26289/design/RN26289.nfcore_samplesheet.csv
+  samplesheet_n_samples: 21
+  samplesheet_header: sample,fastq_1,fastq_2,strandedness
+  counts_files:
+    gene: /nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq/rnaseq-results/star_rsem/rsem.merged.gene_counts.tsv
+    transcript: /nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq/rnaseq-results/star_rsem/rsem.merged.transcript_counts.tsv
+  tpm_files:
+    gene: /nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq/rnaseq-results/star_rsem/rsem.merged.gene_tpm.tsv
+    transcript: /nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq/rnaseq-results/star_rsem/rsem.merged.transcript_tpm.tsv
+  counts_used: /nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq/rnaseq-results/star_rsem/rsem.merged.gene_counts.tsv
+  tpm_used: /nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq/rnaseq-results/star_rsem/rsem.merged.gene_tpm.tsv
+  other_tables:
+    counts_scaled: /nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq/rnaseq-results/star_rsem/rsem.merged.gene_counts_scaled.tsv
+    counts_length_scaled: /nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq/rnaseq-results/star_rsem/rsem.merged.gene_counts_length_scaled.tsv
+    lengths: /nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq/rnaseq-results/star_rsem/rsem.merged.gene_lengths.tsv
+  multiqc_report: /nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq/rnaseq-results/multiqc/star_rsem/multiqc_report.html
+  bam_files: available
+  bam_dir: /nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq/rnaseq-results/star_rsem
+  n_bam_files: 84
+  bam_per_sample:
+    - "Aligned.out.bam"
+    - "Aligned.toTranscriptome.out.bam"
+    - "markdup.sorted.bam"
+    - "sorted.bam"
+  bam_index: "*.bai alongside the sorted BAMs"

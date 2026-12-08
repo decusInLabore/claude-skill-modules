@@ -1,0 +1,16 @@
+knockout:
+  gene: Prlr
+  allele: "Prlr lox/lox-eGFP (Brown et al. 2016, J Neurosci 36:9173-9185, doi:10.1523/JNEUROSCI.1471-16.2016)"
+  mechanism: "Cre-mediated inversion between lox66/lox71 sites places eGFP upstream of exon 5; exons 1-4 splice into eGFP and exons 5-10 are no longer transcribed into Prlr mRNA. Cre- mice are wild type for Prlr and express no eGFP."
+  reference_transcript: ENSMUST00000124470     # Prlr-202, CCDS, exon numbering 1-10 used throughout
+  retained_exons: [2, 3, 4]                     # exon 1 = alternative first exons, not used
+  deleted_exons: [5, 6, 7, 8, 9]                # shared by all coding isoforms; exon 10 = alternative 3' terminal exons, shown separately
+  junction_retained: [3, 4]                     # exon3 -> exon4 splice junction
+  junction_deleted: [4, 5]                      # exon4 -> exon5 splice junction
+  control_label: Ctrl                            # sample.group prefix of Cre- mice
+  stratify_by: f_Treatment                      # KO fraction relative to controls of the same reproductive state
+transgene:
+  name: eGFP
+  fasta: reference/eGFP_U55762_CDS.fa           # pEGFP-N1 (GenBank U55762.1) CDS 679..1398, 720 bp
+  k: 25                                         # a read counts if it contains any 25-mer of the CDS (either strand)
+  reads: unmapped                               # the reference genome has no eGFP: eGFP reads are unmapped

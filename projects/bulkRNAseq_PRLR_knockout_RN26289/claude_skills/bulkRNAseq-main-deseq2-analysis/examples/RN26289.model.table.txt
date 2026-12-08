@@ -1,0 +1,8 @@
+"comparison"	"comparisonID"	"test"	"type"	"model"	"reducedModel"	"normalizeAllSamplesTogether"	"betaPrior"
+"PrlrKO_vs_Ctrl_Virgin"	"comp_1"	"Wald"	"DGE"	"~ condition"	""	FALSE	TRUE
+"PrlrKO_vs_Ctrl_Lact"	"comp_2"	"Wald"	"DGE"	"~ condition"	""	FALSE	TRUE
+"Ctrl_Lact_vs_Ctrl_Virgin"	"comp_3"	"Wald"	"DGE"	"~ condition"	""	FALSE	TRUE
+"PrlrKO_Lact_vs_PrlrKO_Virgin"	"comp_4"	"Wald"	"DGE"	"~ condition"	""	FALSE	TRUE
+"PrlrKO_vs_Ctrl"	"comp_5"	"Wald"	"DGE"	"~ f_Treatment + condition"	""	FALSE	FALSE
+"LRT_Genotype"	"LRT_Genotype"	"LRT"	"LRT"	"~ condition"	"~1"	FALSE	""
+"LRT_Treatment"	"LRT_Treatment"	"LRT"	"LRT"	"~ condition"	"~1"	FALSE	""

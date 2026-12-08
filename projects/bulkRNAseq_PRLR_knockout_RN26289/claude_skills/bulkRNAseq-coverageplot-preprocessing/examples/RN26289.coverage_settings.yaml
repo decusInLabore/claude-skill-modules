@@ -1,0 +1,57 @@
+# coverage_settings.yaml - inputs and parameters of the 02_coverage_plots module
+# (skill bulkRNAseq-coverageplot-preprocessing). Paths are relative to the project folder.
+module: 02_coverage_plots
+bam_dir: workdir/nfcore_rnaseq/rnaseq-results/star_rsem
+bam_suffix: .markdup.sorted.bam          # file = <sample.id><bam_suffix>
+gtf: /flask/reference/Genomics/babs_nfcore/genomes/mus_musculus/ensembl/GRCm39/annotation/release-105/gtf/Mus_musculus.GRCm39.105.gtf
+genome: GRCm39 (Ensembl release 105)
+library:
+  paired: true
+  strandedness: reverse                  # read 1 antisense to the transcript (dUTP / TruSeq stranded)
+  strand_mode: 2                         # GenomicAlignments strandMode: pair strand = strand of read 2
+  read_length: 101
+filters:
+  proper_pair: true
+  secondary: exclude
+  supplementary: exclude
+  qc_fail: exclude
+  duplicates: keep                       # marked, not removed (as in the gene-level counts)
+normalisation:
+  method: deseq2_size_factor             # coverage / size factor of the main analysis
+  raw_counts: data/rsem.count.txt
+  normalised_counts: workdir/01_main_analysis/normalised_counts.tsv
+flank:
+  min_bp: 1000
+  fraction: 0.05                         # flank = max(min_bp, fraction x gene length) each side
+genes:
+  - symbol: Prlr
+    role: knockout
+    reference_transcript: ENSMUST00000124470     # optional per gene: exon numbering of the figures
+    note: "Prolactin receptor; conditional (floxed) allele deleted in gut epithelium. The deleted exon(s) are read off the coverage."
+  - symbol: Gapdh
+    role: control
+    note: "Constitutively expressed housekeeping gene; coverage should not differ between groups."
+  - symbol: Cd44
+    role: splicing
+    note: "Variable exons v2-v10 between constant exons 5 and 16; epithelial cells express variant (CD44v) isoforms."
+  - symbol: Fgfr2
+    role: splicing
+    note: "Mutually exclusive exons IIIb (epithelial) and IIIc (mesenchymal) in the third Ig domain."
+  - symbol: Ctnnd1
+    role: splicing
+    note: "p120-catenin; alternative first exons and ESRP-dependent internal exons give epithelial and mesenchymal isoforms."
+  - symbol: Enah
+    role: splicing
+    note: "Mena; ESRP-dependent epithelial exon 11a."
+  - symbol: Atp2b1
+    role: splicing
+    note: "Plasma-membrane calcium pump PMCA1; alternative splice sites A and C; transcellular intestinal calcium absorption."
+  - symbol: Tcf7l2
+    role: splicing
+    note: "TCF4; alternative internal and 3' exons give C-terminal variants; Wnt effector in intestinal crypts."
+  - symbol: Tnfrsf11a
+    role: splicing
+    note: "RANK; annotated alternative transcripts incl. a truncated variant; RANK/RANKL signalling in the gut epithelium and in lactation."
+  - symbol: Vdr
+    role: splicing
+    note: "Vitamin D receptor; alternative 5' exons/promoters; drives intestinal calcium absorption, which rises in lactation."

@@ -1,0 +1,96 @@
+# RN26289.design.yaml - bulk RNA-seq analysis design (skill RN26289-project-conventions)
+# Generated from base.data.txt by design_txt_to_yaml.py; maintained by hand afterwards.
+# Fill in what is known; ask the analyst for anything still marked "ASK".
+
+project:
+  project_id: RN26289
+  project_name: ASK
+  lab: ASK
+  scientist: ASK
+  analyst: ASK                       # Computational Biology author(s)
+  lims_id: RN26289
+  experiment_type: bulk_rna_seq
+  species: ASK                       # expected mus_musculus
+  genome_build: ASK
+  ensembl_release: ASK
+
+documentation:
+  title: ASK
+  subtitle: ASK
+  abstract: ASK
+
+data:
+  design_table: /nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/data/metadata/base.data.txt
+  fastq_dir: ASK                     # ASF delivery / nf-core input
+  pipeline_run: ASK                  # nf-core/rnaseq run directory + version
+  counts_raw: data/counts/RN26289.counts.raw.tsv
+  counts_norm: data/counts/RN26289.counts.tpm.tsv
+  samples_sheet: RN26289.samples.csv
+
+design:
+  n_samples: 21
+  sample_key: sample.id
+  sample_label: sample.name
+  factors:
+    - {column: f_Genotype, name: Genotype, levels: "Control (n=9), Prlr KO (n=12)"}
+    - {column: f_Treatment, name: Treatment, levels: "Lactating (n=14), Virgin (n=7)"}
+  lrt_models:
+    - {column: LRT_Genotype, factor: Genotype}
+    - {column: LRT_Treatment, factor: Treatment}
+  contrasts:                         # positive log2FC = higher in the 1_ (numerator) group
+    - column: comp_1
+      numerator: 1_PrlrKO
+      reference: 2_Ctrl_Virgin
+      n_numerator: 4
+      n_reference: 3
+      numerator_groups: ["Prlr KO+Virgin (n=4)"]
+      reference_groups: ["Control+Virgin (n=3)"]
+      question: ASK
+    - column: comp_2
+      numerator: 1_PrlrKO
+      reference: 2_Ctrl_Lact
+      n_numerator: 8
+      n_reference: 6
+      numerator_groups: ["Prlr KO+Lactating (n=8)"]
+      reference_groups: ["Control+Lactating (n=6)"]
+      question: ASK
+    - column: comp_3
+      numerator: 1_Ctrl_Lact
+      reference: 2_Ctrl_Virgin
+      n_numerator: 6
+      n_reference: 3
+      numerator_groups: ["Control+Lactating (n=6)"]
+      reference_groups: ["Control+Virgin (n=3)"]
+      question: ASK
+    - column: comp_4
+      numerator: 1_PrlrKO_Lact
+      reference: 2_PrlrKO_Virgin
+      n_numerator: 8
+      n_reference: 4
+      numerator_groups: ["Prlr KO+Lactating (n=8)"]
+      reference_groups: ["Prlr KO+Virgin (n=4)"]
+      question: ASK
+    - column: comp_5
+      numerator: 1_PrlrKO
+      reference: 2_Ctrl
+      n_numerator: 12
+      n_reference: 9
+      numerator_groups: ["Prlr KO+Lactating (n=8)", "Prlr KO+Virgin (n=4)"]
+      reference_groups: ["Control+Lactating (n=6)", "Control+Virgin (n=3)"]
+      question: ASK
+
+analysis:
+  de_engine: ASK                     # proposed: DESeq2 (Wald per contrast, LRT per lrt_model)
+  model: ASK                         # e.g. ~ Genotype + Treatment
+  covariates: []
+  min_count: 10                      # gene kept if >= min_count in >= min_samples libraries
+  min_samples: 3
+  padj_cutoff: 0.05
+  lfc_highlight: 1                   # |log2FC| used for highlighting in figures only
+  shrink_lfc: true
+
+reporting:
+  colour_sheet: scripts/RN26289/design/sample.name.and.group.colors.csv
+  dge_dir: workdir/<book>/dge
+  gene_table: workdir/<book>/RN26289.gene.table.tsv
+  biologic_project_id: ASK           # only if a bioLOGIC site / viewer is wanted

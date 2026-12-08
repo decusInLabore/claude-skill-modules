@@ -1,0 +1,146 @@
+{
+  "project_id": "RN26289",
+  "record": "analysis settings (skill bulkRNAseq-main-define-analysis-settings); ASK = still to be answered",
+  "project": {
+    "species": "mus_musculus",
+    "genome_build": "GRCm39",
+    "annotation_release": "release-105",
+    "experiment_type": "bulk_rna_seq"
+  },
+  "library": {
+    "paired_end": true,
+    "strandedness": "reverse",
+    "strandedness_note": "inferred by the pipeline's strand check, unanimous across 21 samples",
+    "stranded": true,
+    "read_length": "101bp",
+    "read_length_note": "median raw read length over 63 FastQC reports"
+  },
+  "data": {
+    "quantification_level": "gene",
+    "counts_file": "/nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq/rnaseq-results/star_rsem/rsem.merged.gene_counts.tsv",
+    "tpm_file": "/nemo/stp/babs/working/boeings/projects/miguelaliagai/risha.amarsi/bulkRNAseq_PRLR_knockout_RN26289/workdir/nfcore_rnaseq/rnaseq-results/star_rsem/rsem.merged.gene_tpm.tsv"
+  },
+  "analysis_scope": {
+    "calculate_DGE": true,
+    "calculate_LRT": true,
+    "de_engine": "DESeq2",
+    "model": "~ condition",
+    "covariates": [],
+    "comparisons": [
+      "comp_1",
+      "comp_2",
+      "comp_3",
+      "comp_4",
+      "comp_5"
+    ],
+    "lrt_models": [
+      "LRT_Genotype",
+      "LRT_Treatment"
+    ],
+    "external_dge_results": "none",
+    "external_lrt_results": "none",
+    "external_pca": "none"
+  },
+  "thresholds": {
+    "padj": 0.05,
+    "log2fc_for_tables": "none",
+    "log2fc_for_highlighting": 1
+  },
+  "exploratory": {
+    "n_top_variable_genes": 1000,
+    "genes_of_interest": [
+      "Prlr"
+    ]
+  },
+  "timecourse": {
+    "design_column": "none",
+    "units": "none"
+  },
+  "display": {
+    "project_name": "PRLR_KO",
+    "count_table_headline": "TPM-values for all Samples",
+    "count_table_sidelabel": "TPM",
+    "heatmap_headline": "Heatmap: Row-averaged Expr"
+  },
+  "biologic": {
+    "viewer_requested": true,
+    "primDataDB": "miguelaliaga_data",
+    "lab_categories_table": "miguelaliaga_lab_categories",
+    "db_user": "babs",
+    "db_host": "clvd1-db-u-p-31.thecrick.org",
+    "db_port": 6008,
+    "website": {
+      "site_url": "https://biologic.crick.ac.uk",
+      "experiment_code": "RN26289",
+      "operational_project_id": 108,
+      "operational_project_name": "Reproductive remodelling of the murine mesentery",
+      "sibling_experiment": "another experiment of the same project (operational.experiments.id 390); nothing of it is read or changed",
+      "experiment_name": "Prlr Knockout versus Control Analysis",
+      "main_question": "What is the transcriptional effect of deleting the prolactin receptor from the gut epithelium in virgin and lactating mice?",
+      "short_description": "Bulk RNA-seq of mouse ileum, inducible epithelial Prlr knockout vs control, virgin and lactating (21 libraries).",
+      "lab": "Miguel-Aliaga Lab",
+      "lead_scientist": "Risha Amarsi",
+      "public_access": false,
+      "users": [
+        {
+          "email": "irene.miguelaliaga@crick.ac.uk",
+          "name": "Irene Miguelaliaga",
+          "permission": "WRITE"
+        },
+        {
+          "email": "risha.amarsi@crick.ac.uk",
+          "name": "Risha Amarsi",
+          "permission": "WRITE"
+        }
+      ],
+      "create_missing_users": "SSO row: local_auth 0, no password, not superuser",
+      "web_folder": "/nemo/stp/babs/www/boeings/bioLOGIC_external/data/RN26289/html",
+      "web_url": "https://biologic.crick.ac.uk/mdata/RN26289/html/",
+      "tabs": [
+        "Main_Analysis.html",
+        "MultiQC.html",
+        "GitHub_Analysis_Repo.html"
+      ],
+      "not_tabs": {
+        "Main_Analysis_notebook.html": "published as Main_Analysis_notebook.htm",
+        "index.html": "redirect stub, not published"
+      },
+      "tables": {
+        "design": "RN26289_designTable",
+        "main": "RN26289_bulk_rna_seq_table",
+        "counts": "RN26289_count_table",
+        "pca": "RN26289_PCA",
+        "categories": "RN26289_cat_reference_db_table"
+      },
+      "count_table_source": "data/rsem.count.txt (RSEM expected counts, gene level)",
+      "r_access_user": "RN26289_da (password in workdir/project_access/project_access.txt, outside the repo)",
+      "reference_category_db": "reference_categories_db_new",
+      "project_categories": "top-1000 variable genes, padj < 0.05 per DGE comparison, padj < 0.05 per LRT; added to the lab categories table",
+      "github_tab": {
+        "file": "GitHub_Analysis_Repo.html",
+        "target": "reproducibility.git_repo_url",
+        "form": "meta-refresh redirect page; written by default whenever the settings record has a git_repo_url"
+      }
+    }
+  },
+  "reporting": {
+    "tissue": "ileum (one gut piece per mouse, from the small intestine)",
+    "collection_details": "inducible knockout model that selectively deletes the PRLR from the mouse gut epithelium; tamoxifen administered just prior to pregnancy; four gut pieces (duodenum, jejunum, ileum, colon) collected per mouse, snap frozen in liquid nitrogen and stored at -80 C; the ileum piece of each mouse was sequenced in this experiment",
+    "manuscript_title": "ASK",
+    "manuscript_abstract": "ASK"
+  },
+  "reproducibility": {
+    "container_engine": "apptainer/singularity",
+    "container_name": "r450.python310.ubuntu.22.04.v3",
+    "container_crick_path": "/flask/apps/containers/all-singularity-images/r450.python310.ubuntu.22.04.v3.sif",
+    "container_sif_sha256": "a1cf25cbd0069c07bd4aebce2f32d6489f2fe1e627370ef04d76a70a0e01b9b0",
+    "docker_hub_uri": "docker://boeings/r450.python310.ubuntu.22.04",
+    "docker_hub_tag": "2026.11",
+    "docker_hub_digest": "sha256:224110de13b8c71294e0c37d544dd55e982d7187ce8a953ad952a9fdb59b1b2c",
+    "docker_hub_url": "https://hub.docker.com/r/boeings/r450.python310.ubuntu.22.04",
+    "docker_label_sif_sha256": "a1cf25cbd0069c07bd4aebce2f32d6489f2fe1e627370ef04d76a70a0e01b9b0",
+    "docker_matches_crick_image": true,
+    "definition_file_url": "https://github.com/decusInLabore/singularityInstance/blob/main/definition_files/r450.python310.ubuntu.22.04.def",
+    "git_repo_url": "https://github.com/FrancisCrickInstitute/RN26289"
+  }
+}
