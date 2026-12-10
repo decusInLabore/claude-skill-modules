@@ -16,8 +16,9 @@ The standalone Claude Science app is retired; Claude Science now runs inside Cla
 
 **Updating Claude needs no new image.** Run `curl -fsSL https://claude.ai/install.sh | bash` once
 inside the container (or `apptainer run <sif> claude-update` on an image built from the
-definition file). Claude Code then lives in your home folder (`~/.local/bin/claude`), which comes
-first on `PATH`, and keeps itself up to date.
+definition file). Claude Code then lives in your home folder (`~/.local/bin/claude`) and keeps
+itself up to date. In an image pulled from here, put it first on `PATH` once per shell:
+`export PATH=$HOME/.local/bin:$PATH` (images built from the definition file do this themselves).
 
 Everything else is unchanged from `2026.11`.
 

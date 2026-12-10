@@ -16,5 +16,5 @@ update README/DOCKERHUB.md on a development branch. Rules and background: `SKILL
 | `scripts/inside_checks.sh` | in-image checks (shared with the build skill) |
 | `templates/dockerhub_full_description.md` | Docker Hub page text: Claude update, pull commands, GitHub and definition-file links |
 
-Status: scripts written from the v4 release work (Dec 2026) and syntax-checked; the full chain
-(push, description API) has not yet been executed end to end. See `SKILL.md` > Gotchas.
+Status: used for the v4 release on 10 Dec 2026 (deploy to /flask, layer build 12 min, push
+`2026.12` + `latest`, description via API HTTP 200, pull-back check). See `reference/release_2026.12.md`.

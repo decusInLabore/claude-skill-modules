@@ -160,9 +160,9 @@ user (`ask_user`) once before step 2 and do not repeat a public action without n
    short description of at most 100 characters. If the API refuses, give the user both texts to
    paste in the Docker Hub web page.
 7. **Verify**: `sbatch --export=ALL,IMAGE=<repo>:<tag>,DEPLOYED=<flask path> verify_pull.sh`.
-   Expect identical checks and package lists; record whether `90-environment.sh` survived (then
-   the host-side `~/.local/bin/claude` keeps priority in pulled images) and that the pulled
-   runscript is `/bin/bash`.
+   Expect identical package lists and identical checks except `PATH` (pulled images lose the
+   `$HOME/.local/bin` prefix) and anything shadowed by the user's own `~/.local/bin` (e.g. a stale
+   `jupyter-kernelspec`); confirm the pulled runscript is `/bin/bash`.
 8. **Documentation** (singularityInstance repo, development branch, never `main`): replace the
    test-build `SIF=` paths and "until the v4 image is published" notes by the `/flask` path; add
    the new tag row (tag, content, SIF sha256, digest, size) to `DOCKERHUB.md`, update its command
@@ -213,9 +213,11 @@ listing check line showing `./usr/local/bin/claude` and root-owned `./etc/shadow
    workdir `/` and the OCI labels including `uk.ac.crick.babs.sif.sha256`.
 4. Docker Hub repository metadata is set with the Hub API (JWT from the access token, PATCH
    `/v2/repositories/<ns>/<repo>/`); visibility via `/privacy/`.
-5. `apptainer pull docker://` regenerates `/.singularity.d/runscript` from `Cmd`, so pulled
-   images start `bash`; the definition-file runscript actions (`claude-update` ...) exist only in
-   the `/flask` copy. Document the direct commands instead.
+5. `apptainer pull docker://` regenerates `/.singularity.d/runscript` from `Cmd` (pulled images
+   start `bash`) **and replaces `/.singularity.d/env/90-environment.sh` with an empty file**
+   (verified 10 Dec 2026). So the definition-file runscript actions and the
+   `PATH=$HOME/.local/bin:$PATH` preference exist only in the `/flask` copy; document the direct
+   commands and `export PATH=$HOME/.local/bin:$PATH` for pulled images.
 
 **Key parameters**: tag scheme `YYYY.MM`; short description at most 100 characters; previous
 image mode `rwxrwx---+` with ACL (copied, not guessed).
@@ -280,6 +282,8 @@ release_dir/
   cell that declares the credential; the crane login lives in a temporary DOCKER_CONFIG.
 - **You will want to tell users to `apptainer run <pulled.sif> claude-update`. It does not exist**
   in pulled images (runscript = `/bin/bash`); give `curl -fsSL https://claude.ai/install.sh | bash`.
+- **You will want to promise users that `claude-update` shadows the image copy in pulled images. It
+  does not** without `export PATH=$HOME/.local/bin:$PATH` (empty `90-environment.sh` after pull).
 - **Python urllib in the Claude sandbox fails TLS to Docker Hub** (missing issuer); use `curl`.
 - **Moving `latest` changes what existing users get** (983 pulls of 2026.11 at release time);
   always ask.
